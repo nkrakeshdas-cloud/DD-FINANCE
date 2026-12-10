@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,87 +8,45 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#102b50;color:#fff;padding:18px;text-align:center}
-header h2{margin:0}
-.container{max-width:1150px;margin:auto;padding:15px}
-.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b50;color:#fff;padding:18px;text-align:center}header h2{margin:0}
+.container{max-width:1150px;margin:auto;padding:15px}.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
 input,select,button,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5e0;border-radius:7px;font-size:15px}
-button{background:#1456a0;color:#fff;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#475569}
-button.danger{background:#b91c1c}
-button.success{background:#15803d}
+button{background:#1456a0;color:#fff;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#475569}button.danger{background:#b91c1c}button.success{background:#15803d}
 button.small{width:auto;padding:7px 9px;margin:2px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.stat{background:#eaf2ff;padding:15px;border-radius:10px}
-.stat small{color:#52647b}
-.stat h3{margin:8px 0;color:#124b91}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-nav button{width:auto;flex:1;min-width:105px}
-.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
-.tablewrap{overflow-x:auto}
-h3{color:#173d69}
-.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}
-.muted{color:#64748b;font-size:12px}
-.page-back{width:auto;margin:0 0 12px;padding:9px 14px}
-.actions{min-width:145px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
-label{font-size:13px;color:#475569;display:block;margin-top:5px}
-.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
-.receipt h2,.receipt h3{text-align:center}
-.receipt table{font-size:14px}
-.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
-@media print{
-body{background:#fff}
-.no-print,header,.container>*:not(#receiptPrint){display:none!important}
-#receiptPrint{display:block!important}
-.receipt{border:0;max-width:none}
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.stat{background:#eaf2ff;padding:15px;border-radius:10px}
+.stat small{color:#52647b}.stat h3{margin:8px 0;color:#124b91}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+nav button{width:auto;flex:1;min-width:105px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.tablewrap{overflow-x:auto}
+h3{color:#173d69}.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}.muted{color:#64748b;font-size:12px}
+.actions{min-width:145px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
+label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
+.receipt h2,.receipt h3{text-align:center}.receipt table{font-size:14px}.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
+@media print{body{background:#fff}.no-print,header,.container>*:not(#receiptPrint){display:none!important}#receiptPrint{display:block!important}.receipt{border:0;max-width:none}}
 </style>
 </head>
 <body>
-
-<header>
-<h2>DD FINANCE</h2>
-<small>Customer &amp; Loan Management System</small>
-</header>
-
+<header><h2>DD FINANCE</h2><small>Customer &amp; Loan Management System</small></header>
 <div class="container">
-
 <div id="authSection" class="card">
 <h3>Admin Login</h3>
 <input id="displayName" type="text" placeholder="Your Name (Admin / Staff Name)" autocomplete="name">
 <input id="email" type="email" placeholder="Email Address" autocomplete="username">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button onclick="login()">LOGIN</button>
-<button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
+<button onclick="login()">LOGIN</button><button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
 <p id="authMsg" class="muted"></p>
 </div>
-
 <div id="appSection" class="hidden">
-
-<div class="card">
-<b id="welcomeText">Welcome, Admin</b>
-<button class="danger" onclick="logout()">LOGOUT</button>
-</div>
-
+<div class="card"><b id="welcomeText">Welcome, Admin</b><button class="danger" onclick="logout()">LOGOUT</button></div>
 <nav>
-<button onclick="showPage('dashboard')">Dashboard</button>
-<button onclick="showPage('customers')">Customers</button>
-<button onclick="showPage('newLoan')">New Loan</button>
-<button onclick="showPage('payment')">Payment</button>
-<button onclick="showPage('interest')">Interest Due</button>
-<button onclick="showPage('loans')">All Loans</button>
+<button onclick="showPage('dashboard')">Dashboard</button><button onclick="showPage('customers')">Customers</button>
+<button onclick="showPage('newLoan')">New Loan</button><button onclick="showPage('payment')">Payment</button>
+<button onclick="showPage('interest')">Interest Due</button><button onclick="showPage('loans')">All Loans</button>
 <button onclick="showPage('history')">Payments &amp; Receipts</button>
 </nav>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="page">
-<h3>Dashboard</h3>
-<div class="grid">
+<h3>Dashboard</h3><div class="grid">
 <div class="stat"><small>Total Loan Given</small><h3 id="totalLoan">₹0</h3></div>
 <div class="stat"><small>Principal Received</small><h3 id="totalPrincipal">₹0</h3></div>
 <div class="stat"><small>Pending Principal</small><h3 id="pendingPrincipal">₹0</h3></div>
@@ -97,837 +54,191 @@ body{background:#fff}
 <div class="stat"><small>Interest Due</small><h3 id="interestDueTotal">₹0</h3></div>
 <div class="stat"><small>Total Customers</small><h3 id="customerCount">0</h3></div>
 </div>
-<div class="card">
-<h3>Recent Customers</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th></tr></thead>
-<tbody id="recentCustomers"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><h3>Recent Customers</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th></tr></thead><tbody id="recentCustomers"></tbody></table></div></div>
 </section>
 
-<!-- CUSTOMERS -->
-<section id="customers" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3 id="customerFormTitle">Add New Customer</h3>
-<input id="cName" placeholder="Customer Name">
-<input id="cMobile" placeholder="Mobile Number" type="tel">
-<input id="cAddress" placeholder="Full Address">
-<button id="customerSaveBtn" onclick="saveCustomer()">SAVE CUSTOMER</button>
-<button id="customerCancelBtn" class="secondary hidden" onclick="cancelCustomerEdit()">CANCEL EDIT</button>
-</div>
-<div class="card">
-<h3>Customer List</h3>
-<input id="customerSearch" placeholder="Search Customer..." oninput="renderCustomers()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th><th>Actions</th></tr></thead>
-<tbody id="customerTable"></tbody>
-</table>
-</div>
-</div>
+<section id="customers" class="page">
+<div class="card"><h3 id="customerFormTitle">Add New Customer</h3><input id="cName" placeholder="Customer Name">
+<input id="cMobile" placeholder="Mobile Number" type="tel"><input id="cAddress" placeholder="Full Address">
+<button id="customerSaveBtn" onclick="saveCustomer()">SAVE CUSTOMER</button><button id="customerCancelBtn" class="secondary hidden" onclick="cancelCustomerEdit()">CANCEL EDIT</button></div>
+<div class="card"><h3>Customer List</h3><input id="customerSearch" placeholder="Search Customer..." oninput="renderCustomers()">
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="customerTable"></tbody></table></div></div>
 </section>
 
-<!-- NEW LOAN -->
-<section id="newLoan" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3 id="loanFormTitle">Give New Loan</h3>
-<input type="hidden" id="editLoanId">
-<label>Customer</label>
-<select id="loanCustomer"></select>
-<div class="formgrid">
-<div><label>Loan Amount (₹)</label><input id="loanAmount" type="number" min="1" placeholder="Loan Amount"></div>
+<section id="newLoan" class="page">
+<div class="card"><h3 id="loanFormTitle">Give New Loan</h3><input type="hidden" id="editLoanId">
+<label>Customer</label><select id="loanCustomer"></select>
+<div class="formgrid"><div><label>Loan Amount (₹)</label><input id="loanAmount" type="number" min="1" placeholder="Loan Amount"></div>
 <div><label>Interest Rate (%)</label><input id="loanRate" type="number" min="0" step="0.01" placeholder="Interest Rate"></div>
-<div><label>Interest Period</label>
-<select id="loanPeriod">
-<option value="Monthly">Monthly</option>
-<option value="Daily">Daily</option>
-<option value="Yearly">Yearly</option>
-</select></div>
+<div><label>Interest Period</label><select id="loanPeriod"><option value="Monthly">Monthly</option><option value="Daily">Daily</option><option value="Yearly">Yearly</option></select></div>
 <div><label>Loan Date</label><input id="loanDate" type="date"></div>
 <div><label>Next Due Date</label><input id="loanDueDate" type="date"></div>
-<div><label>Expected Repayment Amount (₹)</label><input id="loanExpected" type="number" min="0" placeholder="Expected amount"></div>
-</div>
-<input id="loanNote" placeholder="Remarks (Optional)">
-<button onclick="saveLoan()">SAVE LOAN</button>
-<button id="loanCancelBtn" class="secondary hidden" onclick="cancelLoanEdit()">CANCEL EDIT</button>
-</div>
+<div><label>Expected Repayment Amount (₹)</label><input id="loanExpected" type="number" min="0" placeholder="Expected amount"></div></div>
+<input id="loanNote" placeholder="Remarks (Optional)"><button onclick="saveLoan()">SAVE LOAN</button>
+<button id="loanCancelBtn" class="secondary hidden" onclick="cancelLoanEdit()">CANCEL EDIT</button></div>
 </section>
 
-<!-- PAYMENT -->
-<section id="payment" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3>Receive Payment</h3>
-<select id="paymentLoan" onchange="showLoanBalance()"></select>
+<section id="payment" class="page">
+<div class="card"><h3>Receive Payment</h3><select id="paymentLoan" onchange="showLoanBalance()"></select>
 <div id="loanBalanceInfo" class="msg">Select a loan</div>
-<div class="formgrid">
-<div><label>Principal Received (₹)</label><input id="principalPay" type="number" min="0" value="0"></div>
+<div class="formgrid"><div><label>Principal Received (₹)</label><input id="principalPay" type="number" min="0" value="0"></div>
 <div><label>Interest Received (₹)</label><input id="interestPay" type="number" min="0" value="0"></div>
-<div><label>Payment Date</label><input id="paymentDate" type="date"></div>
-</div>
-<input id="paymentNote" placeholder="Payment Remarks">
-<button id="paymentSaveBtn" onclick="receivePayment()">SAVE PAYMENT &amp; GENERATE RECEIPT</button>
-<button id="paymentCancelBtn" class="secondary hidden" onclick="cancelPaymentEdit()">CANCEL EDIT</button>
-</div>
+<div><label>Payment Date</label><input id="paymentDate" type="date"></div></div>
+<input id="paymentNote" placeholder="Payment Remarks"><button id="paymentSaveBtn" onclick="receivePayment()">SAVE PAYMENT &amp; GENERATE RECEIPT</button><button id="paymentCancelBtn" class="secondary hidden" onclick="cancelPaymentEdit()">CANCEL EDIT</button></div>
 </section>
 
-<!-- INTEREST -->
-<section id="interest" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3>Add Interest Due</h3>
-<select id="interestLoan"></select>
-<div class="formgrid">
-<div><label>Interest Amount (₹)</label><input id="interestAmount" type="number" min="1" placeholder="Interest Amount"></div>
-<div><label>Due Date</label><input id="interestDate" type="date"></div>
-</div>
-<input id="interestNote" placeholder="Remarks">
-<button onclick="addInterest()">SAVE INTEREST DUE</button>
-</div>
-<div class="card">
-<h3>Interest Due Records</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Customer / Loan</th><th>Date</th><th>Amount</th><th>Pending</th><th>Action</th></tr></thead>
-<tbody id="interestTable"></tbody>
-</table>
-</div>
-</div>
+<section id="interest" class="page">
+<div class="card"><h3>Add Interest Due</h3><select id="interestLoan"></select>
+<div class="formgrid"><div><label>Interest Amount (₹)</label><input id="interestAmount" type="number" min="1" placeholder="Interest Amount"></div>
+<div><label>Due Date</label><input id="interestDate" type="date"></div></div>
+<input id="interestNote" placeholder="Remarks"><button onclick="addInterest()">SAVE INTEREST DUE</button></div>
+<div class="card"><h3>Interest Due Records</h3><div class="tablewrap"><table><thead><tr><th>Customer / Loan</th><th>Date</th><th>Amount</th><th>Pending</th><th>Action</th></tr></thead><tbody id="interestTable"></tbody></table></div></div>
 </section>
 
-<!-- ALL LOANS -->
-<section id="loans" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3>All Loan Records</h3>
-<input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Next Due</th><th>Expected</th><th>Interest Due</th><th>Actions</th></tr></thead>
-<tbody id="loanTable"></tbody>
-</table>
-</div>
-</div>
+<section id="loans" class="page">
+<div class="card"><h3>All Loan Records</h3><input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
+<div class="tablewrap"><table><thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Next Due</th><th>Expected</th><th>Interest Due</th><th>Actions</th></tr></thead><tbody id="loanTable"></tbody></table></div></div>
 </section>
 
-<!-- PAYMENT HISTORY -->
-<section id="history" class="page hidden">
-<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
-<div class="card">
-<h3>Payments &amp; Receipts</h3>
-<input id="paymentSearch" placeholder="Search receipt, customer or loan..." oninput="renderPayments()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Principal</th><th>Interest</th><th>Total</th><th>Actions</th></tr></thead>
-<tbody id="paymentTable"></tbody>
-</table>
-</div>
-</div>
+<section id="history" class="page">
+<div class="card"><h3>Payments &amp; Receipts</h3><input id="paymentSearch" placeholder="Search receipt, customer or loan..." oninput="renderPayments()">
+<div class="tablewrap"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Principal</th><th>Interest</th><th>Total</th><th>Actions</th></tr></thead><tbody id="paymentTable"></tbody></table></div></div>
 </section>
-
 <div id="receiptPrint" class="hidden"></div>
-</div>
-</div>
+</div></div>
 
 <script>
 const firebaseConfig = {
-apiKey: "AIzaSyDbHaRr4sU7-N6kgwzegrK8Q0KF9OM5LNs",
-authDomain: "dd-finance-75220.firebaseapp.com",
-projectId: "dd-finance-75220",
-storageBucket: "dd-finance-75220.firebasestorage.app",
-messagingSenderId: "975745500602",
-appId: "1:975745500602:web:9667da531e82b2aafe8983",
-measurementId: "G-RYESVQ0WGM"
+  apiKey: "AIzaSyDbHaRr4sU7-N6kgwzegrK8Q0KF9OM5LNs",
+  authDomain: "dd-finance-75220.firebaseapp.com",
+  projectId: "dd-finance-75220",
+  storageBucket: "dd-finance-75220.firebasestorage.app",
+  messagingSenderId: "975745500602",
+  appId: "1:975745500602:web:9667da531e82b2aafe8983",
+  measurementId: "G-RYESVQ0WGM"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
-
 let currentUser=null, customers=[], loans=[], payments=[], charges=[];
 let editingCustomerId=null, editingLoanId=null, editingPaymentId=null;
 
 const $=id=>document.getElementById(id);
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
-const today=()=>{
-const d=new Date();
-d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-return d.toISOString().slice(0,10);
-};
-
-function safe(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function userCollection(name){return db.collection("users").doc(currentUser.uid).collection(name)}
+let currentPage="dashboard";
+function showPage(id,addHistory=true){
+ const target=$(id);if(!target)return;
+ if(addHistory && currentPage!==id){history.pushState({ddPage:id},"", "#"+id)}
+ currentPage=id;
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ target.classList.remove("hidden");refreshApp();window.scrollTo(0,0);
 }
-
-function userCollection(name){
-return db.collection("users").doc(currentUser.uid).collection(name);
-}
-
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-const page=$(id);
-if(!page)return;
-page.classList.remove("hidden");
-refreshApp();
-window.scrollTo(0,0);
-}
-
+// Android phone Back button: return to the previous section in the app.
+window.addEventListener("popstate",function(event){
+ if(event.state && event.state.ddPage){showPage(event.state.ddPage,false);}
+ else if(currentUser){showPage("dashboard",false);}
+});
 function goDashboard(){showPage("dashboard")}
-
-function customerName(id){
-const c=customers.find(x=>x.id===id);
-return c?c.name:"Unknown";
-}
-
-function loanPaid(id,excludeId=null){
-return payments.filter(p=>p.loanId===id&&p.id!==excludeId)
-.reduce((s,p)=>s+Number(p.principal||0),0);
-}
-
-function loanInterestPaid(id,excludeId=null){
-return payments.filter(p=>p.loanId===id&&p.id!==excludeId)
-.reduce((s,p)=>s+Number(p.interest||0),0);
-}
-
-function loanInterestTotal(id){
-return charges.filter(c=>c.loanId===id)
-.reduce((s,c)=>s+Number(c.amount||0),0);
-}
-
-function loanInterestDue(id,excludeId=null){
-return Math.max(0,loanInterestTotal(id)-loanInterestPaid(id,excludeId));
-}
-
-function loanPending(id){
-const l=loans.find(x=>x.id===id);
-return l?Math.max(0,Number(l.amount||0)-loanPaid(id)):0;
-}
-
-function loanTotal(id){
-const l=loans.find(x=>x.id===id);
-return l?Number(l.amount||0):0;
-}
-
-function refreshApp(){
-renderDashboard();
-renderCustomers();
-renderLoans();
-renderPayments();
-renderInterest();
-fillSelects();
-}
-
+function customerName(id){const c=customers.find(x=>x.id===id);return c?c.name:"Unknown"}
+function loanPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.principal||0),0)}
+function loanInterestPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.interest||0),0)}
+function loanInterestTotal(id){return charges.filter(c=>c.loanId===id).reduce((s,c)=>s+Number(c.amount||0),0)}
+function loanInterestDue(id,excludeId=null){return Math.max(0,loanInterestTotal(id)-loanInterestPaid(id,excludeId))}
+function loanPending(id){const l=loans.find(x=>x.id===id);return l?Math.max(0,Number(l.amount||0)-loanPaid(id)):0}
+function loanTotal(id){const l=loans.find(x=>x.id===id);return l?Number(l.amount||0):0}
+function refreshApp(){renderDashboard();renderCustomers();renderLoans();renderPayments();renderInterest();fillSelects()}
 function msg(id,t){$(id).innerText=t}
 
-$("loanDate").value=today();
-$("paymentDate").value=today();
-$("interestDate").value=today();
-
+$("loanDate").value=today();$("paymentDate").value=today();$("interestDate").value=today();
 auth.onAuthStateChanged(async user=>{
-currentUser=user;
-if(user){
-$("authSection").classList.add("hidden");
-$("appSection").classList.remove("hidden");
-
-let displayName=(user.displayName||"").trim();
-
-try{
-const profile=await userCollection("profile").doc("main").get();
-if(profile.exists && profile.data().displayName)
-displayName=profile.data().displayName;
-else if(displayName)
-await userCollection("profile").doc("main").set({displayName});
-}catch(e){console.warn("Profile read:",e)}
-
-$("welcomeText").innerText="Welcome, "+(displayName||user.email||"User");
-
-await loadData();
-showPage("dashboard");
-}else{
-$("authSection").classList.remove("hidden");
-$("appSection").classList.add("hidden");
-}
+ currentUser=user;
+ if(user){
+   $("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");
+   let displayName=(user.displayName||"").trim();
+   try{
+     const profile=await userCollection("profile").doc("main").get();
+     if(profile.exists && profile.data().displayName) displayName=profile.data().displayName;
+     else if(displayName) await userCollection("profile").doc("main").set({displayName});
+   }catch(e){console.warn("Profile read:",e)}
+   $("welcomeText").innerText="Welcome, "+(displayName||user.email||"User");
+   await loadData();
+   currentPage="dashboard";
+   history.replaceState({ddPage:"dashboard",ddRoot:true},"", "#dashboard");
+   showPage("dashboard",false);
+ }else{$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden")}
 });
-
 async function register(){
-const displayName=$("displayName").value.trim();
-const email=$("email").value.trim();
-const password=$("password").value;
-
-if(!displayName){alert("Enter your name first.");return}
-if(!email||password.length<6){
-alert("Enter email and password (minimum 6 characters).");
-return;
+ const displayName=$("displayName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!displayName){alert("Enter your name first.");return}
+ if(!email||password.length<6){alert("Enter email and password (minimum 6 characters).");return}
+ try{
+   const credential=await auth.createUserWithEmailAndPassword(email,password);
+   await credential.user.updateProfile({displayName});
+   await db.collection("users").doc(credential.user.uid).collection("profile").doc("main").set({displayName,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   $("welcomeText").innerText="Welcome, "+displayName;
+   alert("Account created successfully.");
+ }catch(e){msg("authMsg",e.message)}
 }
-
-try{
-const credential=await auth.createUserWithEmailAndPassword(email,password);
-await credential.user.updateProfile({displayName});
-await db.collection("users").doc(credential.user.uid)
-.collection("profile").doc("main")
-.set({displayName,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-
-$("welcomeText").innerText="Welcome, "+displayName;
-alert("Account created successfully.");
-}catch(e){msg("authMsg",e.message)}
-}
-
 async function login(){
-try{
-await auth.signInWithEmailAndPassword(
-$("email").value.trim(),$("password").value
-);
-}catch(e){msg("authMsg",e.message)}
+ try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}
+ catch(e){msg("authMsg",e.message)}
 }
-
-async function logout(){await auth.signOut()}
-
-async function loadData(){
-try{
-const names=["customers","loans","payments","interestCharges"];
-const r=await Promise.all(names.map(n=>userCollection(n).get()));
-
-customers=r[0].docs.map(d=>({id:d.id,...d.data()}));
-loans=r[1].docs.map(d=>({id:d.id,...d.data()}));
-payments=r[2].docs.map(d=>({id:d.id,...d.data()}));
-charges=r[3].docs.map(d=>({id:d.id,...d.data()}));
-
-refreshApp();
-}catch(e){
-alert("Data loading error: "+e.message);
-}
-}
+async function logout(){history.replaceState(null,"",location.pathname);await auth.signOut()}
+async function loadData(){try{const names=["customers","loans","payments","interestCharges"];const r=await Promise.all(names.map(n=>userCollection(n).get()));customers=r[0].docs.map(d=>({id:d.id,...d.data()}));loans=r[1].docs.map(d=>({id:d.id,...d.data()}));payments=r[2].docs.map(d=>({id:d.id,...d.data()}));charges=r[3].docs.map(d=>({id:d.id,...d.data()}));refreshApp()}catch(e){alert("Data loading error: "+e.message)}}
 
 function renderDashboard(){
-const total=loans.reduce((s,l)=>s+Number(l.amount||0),0);
-const principal=payments.reduce((s,p)=>s+Number(p.principal||0),0);
-const interest=payments.reduce((s,p)=>s+Number(p.interest||0),0);
-const pending=loans.reduce((s,l)=>s+loanPending(l.id),0);
-const due=loans.reduce((s,l)=>s+loanInterestDue(l.id),0);
-
-$("totalLoan").innerText=money(total);
-$("totalPrincipal").innerText=money(principal);
-$("pendingPrincipal").innerText=money(pending);
-$("interestReceived").innerText=money(interest);
-$("interestDueTotal").innerText=money(due);
-$("customerCount").innerText=customers.length;
-
-$("recentCustomers").innerHTML=customers.slice(-5).reverse().map(c=>`
-<tr>
-<td>${safe(c.name)}</td>
-<td>${safe(c.mobile||"")}</td>
-<td>${money(loans.filter(l=>l.customerId===c.id)
-.reduce((s,l)=>s+Number(l.amount||0),0))}</td>
-</tr>`).join("");
+const total=loans.reduce((s,l)=>s+Number(l.amount||0),0),principal=payments.reduce((s,p)=>s+Number(p.principal||0),0),interest=payments.reduce((s,p)=>s+Number(p.interest||0),0),pending=loans.reduce((s,l)=>s+loanPending(l.id),0),due=loans.reduce((s,l)=>s+loanInterestDue(l.id),0);
+$("totalLoan").innerText=money(total);$("totalPrincipal").innerText=money(principal);$("pendingPrincipal").innerText=money(pending);$("interestReceived").innerText=money(interest);$("interestDueTotal").innerText=money(due);$("customerCount").innerText=customers.length;
+$("recentCustomers").innerHTML=customers.slice(-5).reverse().map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.mobile||"")}</td><td>${money(loans.filter(l=>l.customerId===c.id).reduce((s,l)=>s+Number(l.amount||0),0))}</td></tr>`).join("");
 }
+function renderCustomers(){const q=($("customerSearch").value||"").toLowerCase();$("customerTable").innerHTML=customers.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.mobile||"").includes(q)).map(c=>{const cl=loans.filter(l=>l.customerId===c.id),total=cl.reduce((s,l)=>s+Number(l.amount||0),0),pending=cl.reduce((s,l)=>s+loanPending(l.id),0);return `<tr><td>${safe(c.name)}</td><td>${safe(c.mobile||"")}</td><td>${money(total)}</td><td>${money(pending)}</td><td class="actions"><button class="small" onclick="editCustomer('${c.id}')">Edit</button><button class="small danger" onclick="deleteCustomer('${c.id}')">Delete</button></td></tr>`}).join("")}
+function renderLoans(){const q=($("loanSearch").value||"").toLowerCase();$("loanTable").innerHTML=loans.filter(l=>customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q)).map(l=>`<tr><td>${safe(l.loanCode)}</td><td>${safe(customerName(l.customerId))}</td><td>${money(l.amount)}</td><td>${money(loanPaid(l.id))}</td><td>${money(loanPending(l.id))}</td><td>${safe(l.dueDate||"-")}</td><td>${money(l.expectedAmount||0)}</td><td>${money(loanInterestDue(l.id))}</td><td class="actions"><button class="small" onclick="editLoan('${l.id}')">Edit</button><button class="small danger" onclick="deleteLoan('${l.id}')">Delete</button></td></tr>`).join("")}
+function fillSelects(){const co=customers.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.mobile||"")}</option>`).join("");$("loanCustomer").innerHTML='<option value="">Select Customer</option>'+co;const lo=loans.map(l=>`<option value="${safe(l.id)}">${safe(l.loanCode)} - ${safe(customerName(l.customerId))} (${money(loanPending(l.id))} pending)</option>`).join("");$("paymentLoan").innerHTML='<option value="">Select Loan</option>'+lo;$("interestLoan").innerHTML='<option value="">Select Loan</option>'+lo}
+async function saveCustomer(){const name=$("cName").value.trim(),mobile=$("cMobile").value.trim(),address=$("cAddress").value.trim();if(!name){alert("Enter customer name.");return}try{const data={name,mobile,address,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(editingCustomerId){await userCollection("customers").doc(editingCustomerId).update(data);const c=customers.find(x=>x.id===editingCustomerId);Object.assign(c,{name,mobile,address})}else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("customers").add(data);customers.push({id:r.id,name,mobile,address})}cancelCustomerEdit();refreshApp();alert("Customer saved successfully.")}catch(e){alert(e.message)}}
+function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;editingCustomerId=id;$("cName").value=c.name||"";$("cMobile").value=c.mobile||"";$("cAddress").value=c.address||"";$("customerFormTitle").innerText="Edit Customer";$("customerSaveBtn").innerText="UPDATE CUSTOMER";$("customerCancelBtn").classList.remove("hidden");showPage("customers");window.scrollTo(0,0)}
+function cancelCustomerEdit(){editingCustomerId=null;$("cName").value=$("cMobile").value=$("cAddress").value="";$("customerFormTitle").innerText="Add New Customer";$("customerSaveBtn").innerText="SAVE CUSTOMER";$("customerCancelBtn").classList.add("hidden")}
+async function deleteCustomer(id){if(loans.some(l=>l.customerId===id)){alert("This customer has loan records. Delete or settle the loans first.");return}if(!confirm("Delete this customer permanently?"))return;try{await userCollection("customers").doc(id).delete();customers=customers.filter(c=>c.id!==id);refreshApp()}catch(e){alert(e.message)}}
 
-function renderCustomers(){
-const q=($("customerSearch").value||"").toLowerCase();
-
-$("customerTable").innerHTML=customers
-.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.mobile||"").includes(q))
-.map(c=>{
-const cl=loans.filter(l=>l.customerId===c.id);
-const total=cl.reduce((s,l)=>s+Number(l.amount||0),0);
-const pending=cl.reduce((s,l)=>s+loanPending(l.id),0);
-
-return `<tr>
-<td>${safe(c.name)}</td>
-<td>${safe(c.mobile||"")}</td>
-<td>${money(total)}</td>
-<td>${money(pending)}</td>
-<td class="actions">
-<button class="small" onclick="editCustomer('${c.id}')">Edit</button>
-<button class="small danger" onclick="deleteCustomer('${c.id}')">Delete</button>
-</td>
-</tr>`;
-}).join("");
-}
-
-function renderLoans(){
-const q=($("loanSearch").value||"").toLowerCase();
-
-$("loanTable").innerHTML=loans
-.filter(l=>customerName(l.customerId).toLowerCase().includes(q)||
-(l.loanCode||"").toLowerCase().includes(q))
-.map(l=>`<tr>
-<td>${safe(l.loanCode)}</td>
-<td>${safe(customerName(l.customerId))}</td>
-<td>${money(l.amount)}</td>
-<td>${money(loanPaid(l.id))}</td>
-<td>${money(loanPending(l.id))}</td>
-<td>${safe(l.dueDate||"-")}</td>
-<td>${money(l.expectedAmount||0)}</td>
-<td>${money(loanInterestDue(l.id))}</td>
-<td class="actions">
-<button class="small" onclick="editLoan('${l.id}')">Edit</button>
-<button class="small danger" onclick="deleteLoan('${l.id}')">Delete</button>
-</td>
-</tr>`).join("");
-}
-
-function fillSelects(){
-const co=customers.map(c=>`
-<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.mobile||"")}</option>
-`).join("");
-
-$("loanCustomer").innerHTML='<option value="">Select Customer</option>'+co;
-
-const lo=loans.map(l=>`
-<option value="${safe(l.id)}">${safe(l.loanCode)} - ${safe(customerName(l.customerId))} (${money(loanPending(l.id))} pending)</option>
-`).join("");
-
-$("paymentLoan").innerHTML='<option value="">Select Loan</option>'+lo;
-$("interestLoan").innerHTML='<option value="">Select Loan</option>'+lo;
-}
-
-/* CUSTOMER FUNCTIONS */
-
-async function saveCustomer(){
-const name=$("cName").value.trim();
-const mobile=$("cMobile").value.trim();
-const address=$("cAddress").value.trim();
-
-if(!name){
-alert("Enter customer name.");
-return;
-}
-
+async function saveLoan(){const id=$("editLoanId").value,customerId=$("loanCustomer").value,amount=Number($("loanAmount").value),rate=Number($("loanRate").value),period=$("loanPeriod").value,date=$("loanDate").value,dueDate=$("loanDueDate").value,expectedAmount=Number($("loanExpected").value||0),note=$("loanNote").value.trim();if(!customerId||amount<=0||!date||rate<0){alert("Enter valid loan details.");return}try{const data={customerId,amount,rate,period,date,dueDate,expectedAmount,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(id){const old=loans.find(l=>l.id===id);if(amount<loanPaid(id)){alert("Loan amount cannot be less than principal already received.");return}await userCollection("loans").doc(id).update(data);Object.assign(old,data)}else{data.loanCode="LN"+Date.now().toString().slice(-8);data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("loans").add(data);loans.push({id:r.id,...data})}cancelLoanEdit();refreshApp();alert("Loan saved successfully.")}catch(e){alert(e.message)}}
+function editLoan(id){const l=loans.find(x=>x.id===id);if(!l)return;$("editLoanId").value=id;$("loanCustomer").value=l.customerId;$("loanAmount").value=l.amount;$("loanRate").value=l.rate;$("loanPeriod").value=l.period;$("loanDate").value=l.date;$("loanDueDate").value=l.dueDate||"";$("loanExpected").value=l.expectedAmount||"";$("loanNote").value=l.note||"";$("loanFormTitle").innerText="Edit Loan";$("loanCancelBtn").classList.remove("hidden");showPage("newLoan");window.scrollTo(0,0)}
+function cancelLoanEdit(){$("editLoanId").value="";$("loanAmount").value=$("loanRate").value=$("loanDueDate").value=$("loanExpected").value=$("loanNote").value="";$("loanDate").value=today();$("loanFormTitle").innerText="Give New Loan";$("loanCancelBtn").classList.add("hidden")}
+async function deleteLoan(id){if(payments.some(p=>p.loanId===id)||charges.some(c=>c.loanId===id)){alert("This loan has payment or interest records. Delete those records first.");return}if(!confirm("Delete this loan permanently?"))return;try{await userCollection("loans").doc(id).delete();loans=loans.filter(l=>l.id!==id);refreshApp()}catch(e){alert(e.message)}}
+function showLoanBalance(){const id=$("paymentLoan").value;if(!id){$("loanBalanceInfo").innerText="Select a loan";return}$("loanBalanceInfo").innerText="Principal Pending: "+money(loanPending(id))+" | Interest Due: "+money(loanInterestDue(id))}
+async function receivePayment(){const loanId=$("paymentLoan").value,principal=Number($("principalPay").value||0),interest=Number($("interestPay").value||0),date=$("paymentDate").value,note=$("paymentNote").value.trim();if(!loanId||!date||principal<0||interest<0||principal+interest<=0){alert("Enter valid payment details.");return}const excluding=editingPaymentId;
+if(principal>Math.max(0,loanTotal(loanId)-loanPaid(loanId,excluding))){alert("Principal payment is greater than pending principal.");return}
+if(interest>loanInterestDue(loanId,excluding)){alert("Interest payment is greater than recorded interest due.");return}
 try{
-const data={
-name,mobile,address,
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-
-if(editingCustomerId){
-await userCollection("customers").doc(editingCustomerId).update(data);
-const c=customers.find(x=>x.id===editingCustomerId);
-Object.assign(c,{name,mobile,address});
-}else{
-data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-const r=await userCollection("customers").add(data);
-customers.push({id:r.id,name,mobile,address});
-}
-
-cancelCustomerEdit();
-refreshApp();
-alert("Customer saved successfully.");
-}catch(e){
-alert("Customer save error: "+e.message);
-}
-}
-
-function editCustomer(id){
-const c=customers.find(x=>x.id===id);
-if(!c)return;
-
-editingCustomerId=id;
-$("cName").value=c.name||"";
-$("cMobile").value=c.mobile||"";
-$("cAddress").value=c.address||"";
-$("customerFormTitle").innerText="Edit Customer";
-$("customerSaveBtn").innerText="UPDATE CUSTOMER";
-$("customerCancelBtn").classList.remove("hidden");
-
-showPage("customers");
-window.scrollTo(0,0);
-}
-
-function cancelCustomerEdit(){
-editingCustomerId=null;
-$("cName").value="";
-$("cMobile").value="";
-$("cAddress").value="";
-$("customerFormTitle").innerText="Add New Customer";
-$("customerSaveBtn").innerText="SAVE CUSTOMER";
-$("customerCancelBtn").classList.add("hidden");
-}
-
-async function deleteCustomer(id){
-if(loans.some(l=>l.customerId===id)){
-alert("This customer has loan records. Delete or settle the loans first.");
-return;
-}
-
-if(!confirm("Delete this customer permanently?"))return;
-
-try{
-await userCollection("customers").doc(id).delete();
-customers=customers.filter(c=>c.id!==id);
-refreshApp();
-}catch(e){alert(e.message)}
-}
-
-/* LOAN FUNCTIONS */
-
-async function saveLoan(){
-const id=$("editLoanId").value;
-const customerId=$("loanCustomer").value;
-const amount=Number($("loanAmount").value);
-const rate=Number($("loanRate").value);
-const period=$("loanPeriod").value;
-const date=$("loanDate").value;
-const dueDate=$("loanDueDate").value;
-const expectedAmount=Number($("loanExpected").value||0);
-const note=$("loanNote").value.trim();
-
-if(!customerId||amount<=0||!date||rate<0){
-alert("Enter valid loan details.");
-return;
-}
-
-try{
-const data={
-customerId,amount,rate,period,date,dueDate,
-expectedAmount,note,
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-
-if(id){
-const old=loans.find(l=>l.id===id);
-if(amount<loanPaid(id)){
-alert("Loan amount cannot be less than principal already received.");
-return;
-}
-await userCollection("loans").doc(id).update(data);
-Object.assign(old,data);
-}else{
-data.loanCode="LN"+Date.now().toString().slice(-8);
-data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-const r=await userCollection("loans").add(data);
-loans.push({id:r.id,...data});
-}
-
-cancelLoanEdit();
-refreshApp();
-alert("Loan saved successfully.");
-}catch(e){alert(e.message)}
-}
-
-function editLoan(id){
-const l=loans.find(x=>x.id===id);
-if(!l)return;
-
-$("editLoanId").value=id;
-$("loanCustomer").value=l.customerId;
-$("loanAmount").value=l.amount;
-$("loanRate").value=l.rate;
-$("loanPeriod").value=l.period;
-$("loanDate").value=l.date;
-$("loanDueDate").value=l.dueDate||"";
-$("loanExpected").value=l.expectedAmount||"";
-$("loanNote").value=l.note||"";
-
-$("loanFormTitle").innerText="Edit Loan";
-$("loanCancelBtn").classList.remove("hidden");
-
-showPage("newLoan");
-window.scrollTo(0,0);
-}
-
-function cancelLoanEdit(){
-$("editLoanId").value="";
-$("loanAmount").value="";
-$("loanRate").value="";
-$("loanDueDate").value="";
-$("loanExpected").value="";
-$("loanNote").value="";
-$("loanDate").value=today();
-$("loanFormTitle").innerText="Give New Loan";
-$("loanCancelBtn").classList.add("hidden");
-}
-
-async function deleteLoan(id){
-if(payments.some(p=>p.loanId===id)||charges.some(c=>c.loanId===id)){
-alert("This loan has payment or interest records. Delete those records first.");
-return;
-}
-
-if(!confirm("Delete this loan permanently?"))return;
-
-try{
-await userCollection("loans").doc(id).delete();
-loans=loans.filter(l=>l.id!==id);
-refreshApp();
-}catch(e){alert(e.message)}
-}
-
-/* PAYMENT FUNCTIONS */
-
-function showLoanBalance(){
-const id=$("paymentLoan").value;
-
-if(!id){
-$("loanBalanceInfo").innerText="Select a loan";
-return;
-}
-
-$("loanBalanceInfo").innerText=
-"Principal Pending: "+money(loanPending(id))+
-" | Interest Due: "+money(loanInterestDue(id));
-}
-
-async function receivePayment(){
-const loanId=$("paymentLoan").value;
-const principal=Number($("principalPay").value||0);
-const interest=Number($("interestPay").value||0);
-const date=$("paymentDate").value;
-const note=$("paymentNote").value.trim();
-
-if(!loanId||!date||principal<0||interest<0||principal+interest<=0){
-alert("Enter valid payment details.");
-return;
-}
-
-const excluding=editingPaymentId;
-
-if(principal>Math.max(0,loanTotal(loanId)-loanPaid(loanId,excluding))){
-alert("Principal payment is greater than pending principal.");
-return;
-}
-
-if(interest>loanInterestDue(loanId,excluding)){
-alert("Interest payment is greater than recorded interest due.");
-return;
-}
-
-try{
-let paymentId,receiptNo;
-
-const data={
-loanId,principal,interest,date,note,
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-
-if(editingPaymentId){
-const old=payments.find(p=>p.id===editingPaymentId);
-receiptNo=old.receiptNo;
-paymentId=editingPaymentId;
-
-await userCollection("payments").doc(paymentId).update(data);
-Object.assign(old,data);
-}else{
-receiptNo="DD-"+Date.now();
-data.receiptNo=receiptNo;
-data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-
-const ref=await userCollection("payments").add(data);
-paymentId=ref.id;
-payments.push({id:ref.id,...data});
-}
-
-cancelPaymentEdit();
-refreshApp();
-showLoanBalance();
-alert("Payment saved. Receipt "+receiptNo+" is available.");
-printReceipt(paymentId);
-
-}catch(e){alert(e.message)}
-}
-
+ let paymentId,receiptNo;
+ const data={loanId,principal,interest,date,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(editingPaymentId){
+   const old=payments.find(p=>p.id===editingPaymentId);receiptNo=old.receiptNo;paymentId=editingPaymentId;
+   await userCollection("payments").doc(paymentId).update(data);Object.assign(old,data);
+ }else{
+   receiptNo="DD-"+Date.now();data.receiptNo=receiptNo;data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+   const ref=await userCollection("payments").add(data);paymentId=ref.id;payments.push({id:ref.id,...data});
+ }
+ cancelPaymentEdit();refreshApp();showLoanBalance();alert("Payment saved. Receipt "+receiptNo+" is available.");printReceipt(paymentId)
+ }catch(e){alert(e.message)}}
 function editPayment(id){
-const p=payments.find(x=>x.id===id);
-if(!p)return;
-
-editingPaymentId=id;
-$("paymentLoan").value=p.loanId;
-$("principalPay").value=p.principal||0;
-$("interestPay").value=p.interest||0;
-$("paymentDate").value=p.date||today();
-$("paymentNote").value=p.note||"";
-
-$("paymentSaveBtn").innerText="UPDATE PAYMENT & GENERATE RECEIPT";
-$("paymentCancelBtn").classList.remove("hidden");
-
-showLoanBalance();
-showPage("payment");
-window.scrollTo(0,0);
+ const p=payments.find(x=>x.id===id);if(!p)return;editingPaymentId=id;
+ $("paymentLoan").value=p.loanId;$("principalPay").value=p.principal||0;$("interestPay").value=p.interest||0;
+ $("paymentDate").value=p.date||today();$("paymentNote").value=p.note||"";
+ $("paymentSaveBtn").innerText="UPDATE PAYMENT & GENERATE RECEIPT";
+ $("paymentCancelBtn").classList.remove("hidden");showLoanBalance();showPage("payment");window.scrollTo(0,0);
 }
-
 function cancelPaymentEdit(){
-editingPaymentId=null;
-$("principalPay").value="0";
-$("interestPay").value="0";
-$("paymentDate").value=today();
-$("paymentNote").value="";
-$("paymentSaveBtn").innerText="SAVE PAYMENT & GENERATE RECEIPT";
-$("paymentCancelBtn").classList.add("hidden");
+ editingPaymentId=null;$("principalPay").value="0";$("interestPay").value="0";$("paymentDate").value=today();$("paymentNote").value="";
+ $("paymentSaveBtn").innerText="SAVE PAYMENT & GENERATE RECEIPT";$("paymentCancelBtn").classList.add("hidden");
 }
-
-/* RECEIPT FUNCTIONS */
-
-function receiptHTML(p){
-const l=loans.find(x=>x.id===p.loanId)||{};
-const c=customers.find(x=>x.id===l.customerId)||{};
-
-const prior=payments
-.filter(x=>x.loanId===p.loanId&&x.id!==p.id)
-.filter(x=>(x.date||"")<(p.date||"")||
-((x.date||"")===(p.date||"")&&String(x.receiptNo||"")<String(p.receiptNo||"")))
-.reduce((s,x)=>s+Number(x.principal||0),0);
-
-const previous=Math.max(0,Number(l.amount||0)-prior);
-const remaining=Math.max(0,previous-Number(p.principal||0));
-
-return `<div class="receipt">
-<h2>DD FINANCE</h2>
-<h3>PAYMENT RECEIPT</h3>
-<p><b>Receipt No:</b> ${safe(p.receiptNo||"")}</p>
-<p><b>Payment Date:</b> ${safe(p.date||"")}</p>
-<hr>
-<p><b>Customer Name:</b> ${safe(c.name||"")}</p>
-<p><b>Mobile:</b> ${safe(c.mobile||"")}</p>
-<p><b>Address:</b> ${safe(c.address||"")}</p>
-<p><b>Loan ID:</b> ${safe(l.loanCode||"")}</p>
-<table>
-<tr><th>Description</th><th>Amount</th></tr>
-<tr><td>Previous Principal Balance</td><td>${money(previous)}</td></tr>
-<tr><td>Principal Received</td><td>${money(p.principal)}</td></tr>
-<tr><td>Interest Received</td><td>${money(p.interest)}</td></tr>
-<tr><th>Total Received</th><th>${money(Number(p.principal||0)+Number(p.interest||0))}</th></tr>
-<tr><td>Remaining Principal Balance</td><td>${money(remaining)}</td></tr>
-</table>
-<p><b>Remarks:</b> ${safe(p.note||"-")}</p>
-<div class="sign"><span>Customer Signature</span><span>Authorized Signature</span></div>
-<p style="text-align:center;margin-top:25px">Thank you.</p>
-</div>`;
-}
-
-function printReceipt(id){
-const p=payments.find(x=>x.id===id);
-if(!p)return;
-
-const w=window.open("","_blank");
-if(!w){
-alert("Please allow pop-ups to print the receipt.");
-return;
-}
-
-w.document.write(`<!doctype html>
-<html><head>
-<title>Receipt ${safe(p.receiptNo)}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-body{font-family:Arial;padding:20px;color:#172033}
-.receipt{max-width:720px;margin:auto;border:1px solid #aaa;padding:22px}
-.receipt h2,.receipt h3{text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:20px}
-td,th{border:1px solid #aaa;padding:10px;text-align:left}
-.sign{display:flex;justify-content:space-between;margin-top:70px}
-@media print{button{display:none}}
-</style></head>
-<body>
-${receiptHTML(p)}
-<script>window.onload=()=>window.print()<\/script>
-</body></html>`);
-
-w.document.close();
-}
-
-async function deletePayment(id){
-if(!confirm("Delete this payment and its receipt record permanently?"))return;
-
-try{
-await userCollection("payments").doc(id).delete();
-payments=payments.filter(p=>p.id!==id);
-refreshApp();
-}catch(e){alert(e.message)}
-}
-
-/* INTEREST FUNCTIONS */
-
-async function addInterest(){
-const loanId=$("interestLoan").value;
-const amount=Number($("interestAmount").value);
-const date=$("interestDate").value;
-const note=$("interestNote").value.trim();
-
-if(!loanId||amount<=0||!date){
-alert("Enter valid interest details.");
-return;
-}
-
-try{
-const data={
-loanId,amount,date,note,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-
-const r=await userCollection("interestCharges").add(data);
-charges.push({id:r.id,...data});
-
-$("interestAmount").value="";
-$("interestNote").value="";
-
-refreshApp();
-alert("Interest due saved successfully.");
-}catch(e){alert(e.message)}
-}
-
-async function deleteInterest(id){
-if(!confirm("Delete this interest due record?"))return;
-
-try{
-await userCollection("interestCharges").doc(id).delete();
-charges=charges.filter(c=>c.id!==id);
-refreshApp();
-}catch(e){alert(e.message)}
-}
-
-function renderInterest(){
-$("interestTable").innerHTML=charges.map(c=>{
-const paid=payments.filter(p=>p.loanId===c.loanId)
-.reduce((s,p)=>s+Number(p.interest||0),0);
-
-return `<tr>
-<td>${safe(customerName((loans.find(l=>l.id===c.loanId)||{}).customerId))}
-<br><span class="muted">${safe((loans.find(l=>l.id===c.loanId)||{}).loanCode||"")}</span></td>
-<td>${safe(c.date||"")}</td>
-<td>${money(c.amount)}</td>
-<td>${money(Math.max(0,Number(c.amount||0)-Math.min(Number(c.amount||0),paid)))}</td>
-<td><button class="small danger" onclick="deleteInterest('${c.id}')">Delete</button></td>
-</tr>`;
-}).join("");
-}
-
-/* PAYMENT HISTORY */
-
-function renderPayments(){
-const q=($("paymentSearch").value||"").toLowerCase();
-
-$("paymentTable").innerHTML=payments.slice()
-.sort((a,b)=>(b.date||"").localeCompare(a.date||""))
-.filter(p=>{
-const l=loans.find(x=>x.id===p.loanId)||{};
-return (p.receiptNo||"").toLowerCase().includes(q)||
-customerName(l.customerId).toLowerCase().includes(q)||
-(l.loanCode||"").toLowerCase().includes(q);
-})
-.map(p=>{
-const l=loans.find(x=>x.id===p.loanId)||{};
-
-return `<tr>
-<td>${safe(p.receiptNo||"")}</td>
-<td>${safe(p.date||"")}</td>
-<td>${safe(customerName(l.customerId))}</td>
-<td>${money(p.principal)}</td>
-<td>${money(p.interest)}</td>
-<td>${money(Number(p.principal||0)+Number(p.interest||0))}</td>
-<td class="actions">
-<button class="small" onclick="printReceipt('${p.id}')">Receipt</button>
-<button class="small" onclick="editPayment('${p.id}')">Edit</button>
-<button class="small danger" onclick="deletePayment('${p.id}')">Delete</button>
-</td>
-</tr>`;
-}).join("");
-}
-
+function receiptHTML(p){const l=loans.find(x=>x.id===p.loanId)||{},c=customers.find(x=>x.id===l.customerId)||{};const prior=payments.filter(x=>x.loanId===p.loanId&&x.id!==p.id).filter(x=>(x.date||"")<(p.date||"")||((x.date||"")===(p.date||"")&&String(x.receiptNo||"")<String(p.receiptNo||""))).reduce((s,x)=>s+Number(x.principal||0),0);const previous=Math.max(0,Number(l.amount||0)-prior);const remaining=Math.max(0,previous-Number(p.principal||0));return `<div class="receipt"><h2>DD FINANCE</h2><h3>PAYMENT RECEIPT</h3><p><b>Receipt No:</b> ${safe(p.receiptNo||"")}</p><p><b>Payment Date:</b> ${safe(p.date||"")}</p><hr><p><b>Customer Name:</b> ${safe(c.name||"")}</p><p><b>Mobile:</b> ${safe(c.mobile||"")}</p><p><b>Address:</b> ${safe(c.address||"")}</p><p><b>Loan ID:</b> ${safe(l.loanCode||"")}</p><table><tr><th>Description</th><th>Amount</th></tr><tr><td>Previous Principal Balance</td><td>${money(previous)}</td></tr><tr><td>Principal Received</td><td>${money(p.principal)}</td></tr><tr><td>Interest Received</td><td>${money(p.interest)}</td></tr><tr><th>Total Received</th><th>${money(Number(p.principal||0)+Number(p.interest||0))}</th></tr><tr><td>Remaining Principal Balance</td><td>${money(remaining)}</td></tr></table><p><b>Remarks:</b> ${safe(p.note||"-")}</p><div class="sign"><span>Customer Signature</span><span>Authorized Signature</span></div><p style="text-align:center;margin-top:25px">Thank you.</p></div>`}
+function printReceipt(id){const p=payments.find(x=>x.id===id);if(!p)return;const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print the receipt.");return}w.document.write(`<!doctype html><html><head><title>Receipt ${safe(p.receiptNo)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;padding:20px;color:#172033}.receipt{max-width:720px;margin:auto;border:1px solid #aaa;padding:22px}.receipt h2,.receipt h3{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #aaa;padding:10px;text-align:left}.sign{display:flex;justify-content:space-between;margin-top:70px}@media print{button{display:none}}</style></head><body>${receiptHTML(p)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+async function deletePayment(id){if(!confirm("Delete this payment and its receipt record permanently?"))return;try{await userCollection("payments").doc(id).delete();payments=payments.filter(p=>p.id!==id);refreshApp()}catch(e){alert(e.message)}}
+async function addInterest(){const loanId=$("interestLoan").value,amount=Number($("interestAmount").value),date=$("interestDate").value,note=$("interestNote").value.trim();if(!loanId||amount<=0||!date){alert("Enter valid interest details.");return}try{const data={loanId,amount,date,note,createdAt:firebase.firestore.FieldValue.serverTimestamp()};const r=await userCollection("interestCharges").add(data);charges.push({id:r.id,...data});$("interestAmount").value="";$("interestNote").value="";refreshApp();alert("Interest due saved successfully.")}catch(e){alert(e.message)}}
+async function deleteInterest(id){if(!confirm("Delete this interest due record?"))return;try{await userCollection("interestCharges").doc(id).delete();charges=charges.filter(c=>c.id!==id);refreshApp()}catch(e){alert(e.message)}}
+function renderInterest(){$("interestTable").innerHTML=charges.map(c=>{const paid=payments.filter(p=>p.loanId===c.loanId).reduce((s,p)=>s+Number(p.interest||0),0);return `<tr><td>${safe(customerName((loans.find(l=>l.id===c.loanId)||{}).customerId))}<br><span class="muted">${safe((loans.find(l=>l.id===c.loanId)||{}).loanCode||"")}</span></td><td>${safe(c.date||"")}</td><td>${money(c.amount)}</td><td>${money(Math.max(0,Number(c.amount||0)-Math.min(Number(c.amount||0),paid)))}</td><td><button class="small danger" onclick="deleteInterest('${c.id}')">Delete</button></td></tr>`}).join("")}
+function renderPayments(){const q=($("paymentSearch").value||"").toLowerCase();$("paymentTable").innerHTML=payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).filter(p=>{const l=loans.find(x=>x.id===p.loanId)||{};return (p.receiptNo||"").toLowerCase().includes(q)||customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q)}).map(p=>{const l=loans.find(x=>x.id===p.loanId)||{};return `<tr><td>${safe(p.receiptNo||"")}</td><td>${safe(p.date||"")}</td><td>${safe(customerName(l.customerId))}</td><td>${money(p.principal)}</td><td>${money(p.interest)}</td><td>${money(Number(p.principal||0)+Number(p.interest||0))}</td><td class="actions"><button class="small" onclick="printReceipt('${p.id}')">Receipt</button><button class="small" onclick="editPayment('${p.id}')">Edit</button><button class="small danger" onclick="deletePayment('${p.id}')">Delete</button></td></tr>`}).join("")}
 </script>
 </body>
 </html>
