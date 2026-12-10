@@ -19,7 +19,7 @@ button.small{width:auto;padding:7px 9px;margin:2px;font-size:12px}
 nav button{width:auto;flex:1;min-width:105px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.tablewrap{overflow-x:auto}
 h3{color:#173d69}.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}.muted{color:#64748b;font-size:12px}
-.actions{min-width:145px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
+.page-back{width:auto;margin:0 0 12px;padding:9px 14px}.actions{min-width:145px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
 label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
 .receipt h2,.receipt h3{text-align:center}.receipt table{font-size:14px}.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
 @media print{body{background:#fff}.no-print,header,.container>*:not(#receiptPrint){display:none!important}#receiptPrint{display:block!important}.receipt{border:0;max-width:none}}
@@ -30,6 +30,7 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <div class="container">
 <div id="authSection" class="card">
 <h3>Admin Login</h3>
+<input id="displayName" type="text" placeholder="Your Name (Admin / Staff Name)" autocomplete="name">
 <input id="email" type="email" placeholder="Email Address" autocomplete="username">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
 <button onclick="login()">LOGIN</button><button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
@@ -56,7 +57,7 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <div class="card"><h3>Recent Customers</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th></tr></thead><tbody id="recentCustomers"></tbody></table></div></div>
 </section>
 
-<section id="customers" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3 id="customerFormTitle">Add New Customer</h3><input id="cName" placeholder="Customer Name">
 <input id="cMobile" placeholder="Mobile Number" type="tel"><input id="cAddress" placeholder="Full Address">
 <button id="customerSaveBtn" onclick="saveCustomer()">SAVE CUSTOMER</button><button id="customerCancelBtn" class="secondary hidden" onclick="cancelCustomerEdit()">CANCEL EDIT</button></div>
@@ -64,7 +65,7 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="customerTable"></tbody></table></div></div>
 </section>
 
-<section id="newLoan" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3 id="loanFormTitle">Give New Loan</h3><input type="hidden" id="editLoanId">
 <label>Customer</label><select id="loanCustomer"></select>
 <div class="formgrid"><div><label>Loan Amount (₹)</label><input id="loanAmount" type="number" min="1" placeholder="Loan Amount"></div>
@@ -77,7 +78,7 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <button id="loanCancelBtn" class="secondary hidden" onclick="cancelLoanEdit()">CANCEL EDIT</button></div>
 </section>
 
-<section id="payment" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3>Receive Payment</h3><select id="paymentLoan" onchange="showLoanBalance()"></select>
 <div id="loanBalanceInfo" class="msg">Select a loan</div>
 <div class="formgrid"><div><label>Principal Received (₹)</label><input id="principalPay" type="number" min="0" value="0"></div>
@@ -86,7 +87,7 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <input id="paymentNote" placeholder="Payment Remarks"><button id="paymentSaveBtn" onclick="receivePayment()">SAVE PAYMENT &amp; GENERATE RECEIPT</button><button id="paymentCancelBtn" class="secondary hidden" onclick="cancelPaymentEdit()">CANCEL EDIT</button></div>
 </section>
 
-<section id="interest" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3>Add Interest Due</h3><select id="interestLoan"></select>
 <div class="formgrid"><div><label>Interest Amount (₹)</label><input id="interestAmount" type="number" min="1" placeholder="Interest Amount"></div>
 <div><label>Due Date</label><input id="interestDate" type="date"></div></div>
@@ -94,12 +95,12 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <div class="card"><h3>Interest Due Records</h3><div class="tablewrap"><table><thead><tr><th>Customer / Loan</th><th>Date</th><th>Amount</th><th>Pending</th><th>Action</th></tr></thead><tbody id="interestTable"></tbody></table></div></div>
 </section>
 
-<section id="loans" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3>All Loan Records</h3><input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
 <div class="tablewrap"><table><thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Next Due</th><th>Expected</th><th>Interest Due</th><th>Actions</th></tr></thead><tbody id="loanTable"></tbody></table></div></div>
 </section>
 
-<section id="history" class="page hidden">
+\1\n<button class="secondary page-back" onclick="goDashboard()">← BACK TO DASHBOARD</button>
 <div class="card"><h3>Payments &amp; Receipts</h3><input id="paymentSearch" placeholder="Search receipt, customer or loan..." oninput="renderPayments()">
 <div class="tablewrap"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Principal</th><th>Interest</th><th>Total</th><th>Actions</th></tr></thead><tbody id="paymentTable"></tbody></table></div></div>
 </section>
@@ -126,7 +127,8 @@ const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function userCollection(name){return db.collection("users").doc(currentUser.uid).collection(name)}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");refreshApp()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");refreshApp();window.scrollTo(0,0)}
+function goDashboard(){showPage("dashboard")}
 function customerName(id){const c=customers.find(x=>x.id===id);return c?c.name:"Unknown"}
 function loanPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.principal||0),0)}
 function loanInterestPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.interest||0),0)}
@@ -138,9 +140,37 @@ function refreshApp(){renderDashboard();renderCustomers();renderLoans();renderPa
 function msg(id,t){$(id).innerText=t}
 
 $("loanDate").value=today();$("paymentDate").value=today();$("interestDate").value=today();
-auth.onAuthStateChanged(async user=>{currentUser=user;if(user){$("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");$("welcomeText").innerText="Welcome, "+(user.email||"Admin");await loadData()}else{$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden")}});
-async function register(){const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){alert("Enter email and password (minimum 6 characters).");return}try{await auth.createUserWithEmailAndPassword(email,password);alert("Admin account created. You are logged in.")}catch(e){msg("authMsg",e.message)}}
-async function login(){try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){msg("authMsg",e.message)}}
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(user){
+   $("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");
+   let displayName=(user.displayName||"").trim();
+   try{
+     const profile=await userCollection("profile").doc("main").get();
+     if(profile.exists && profile.data().displayName) displayName=profile.data().displayName;
+     else if(displayName) await userCollection("profile").doc("main").set({displayName});
+   }catch(e){console.warn("Profile read:",e)}
+   $("welcomeText").innerText="Welcome, "+(displayName||user.email||"User");
+   await loadData();
+   showPage("dashboard");
+ }else{$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden")}
+});
+async function register(){
+ const displayName=$("displayName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!displayName){alert("Enter your name first.");return}
+ if(!email||password.length<6){alert("Enter email and password (minimum 6 characters).");return}
+ try{
+   const credential=await auth.createUserWithEmailAndPassword(email,password);
+   await credential.user.updateProfile({displayName});
+   await db.collection("users").doc(credential.user.uid).collection("profile").doc("main").set({displayName,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   $("welcomeText").innerText="Welcome, "+displayName;
+   alert("Account created successfully.");
+ }catch(e){msg("authMsg",e.message)}
+}
+async function login(){
+ try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}
+ catch(e){msg("authMsg",e.message)}
+}
 async function logout(){await auth.signOut()}
 async function loadData(){try{const names=["customers","loans","payments","interestCharges"];const r=await Promise.all(names.map(n=>userCollection(n).get()));customers=r[0].docs.map(d=>({id:d.id,...d.data()}));loans=r[1].docs.map(d=>({id:d.id,...d.data()}));payments=r[2].docs.map(d=>({id:d.id,...d.data()}));charges=r[3].docs.map(d=>({id:d.id,...d.data()}));refreshApp()}catch(e){alert("Data loading error: "+e.message)}}
 
