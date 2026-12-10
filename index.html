@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DD FINANCE</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b50;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:white;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #00000010}
+input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5e0;border-radius:7px;font-size:15px}
+button{background:#1456a0;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#475569}
+button.danger{background:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{background:#eaf2ff;padding:15px;border-radius:10px}
+.stat small{color:#52647b}
+.stat h3{margin:8px 0;color:#124b91}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+nav button{width:auto;flex:1;min-width:105px}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
+.tablewrap{overflow-x:auto}
+h3{color:#173d69}
+.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}
+.red{color:#b91c1c}
+.green{color:#15803d}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>DD FINANCE</h2>
+<small>Customer & Loan Management System</small>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="authSection" class="card">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
+<p id="authMsg"></p>
+</div>
+
+<!-- APP -->
+<div id="appSection" class="hidden">
+
+<div class="card">
+Welcome, Admin
+<button class="danger" onclick="logout()">LOGOUT</button>
+</div>
+
+<nav>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('customers')">Customers</button>
+<button onclick="showPage('newLoan')">New Loan</button>
+<button onclick="showPage('payment')">Payment</button>
+<button onclick="showPage('interest')">Interest Due</button>
+<button onclick="showPage('loans')">All Loans</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<h3>Dashboard</h3>
+<div class="grid">
+<div class="stat">
+<small>Total Loan Given</small>
+<h3 id="totalLoan">₹0</h3>
+</div>
+<div class="stat">
+<small>Principal Received</small>
+<h3 id="totalPrincipal">₹0</h3>
+</div>
+<div class="stat">
+<small>Pending Principal</small>
+<h3 id="pendingPrincipal">₹0</h3>
+</div>
+<div class="stat">
+<small>Interest Received</small>
+<h3 id="interestReceived">₹0</h3>
+</div>
+<div class="stat">
+<small>Interest Due</small>
+<h3 id="interestDueTotal">₹0</h3>
+</div>
+<div class="stat">
+<small>Total Customers</small>
+<h3 id="customerCount">0</h3>
+</div>
+</div>
+<div class="card">
+<h3>Recent Customers</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Name</th><th>Mobile</th><th>Loan</th></tr></thead>
+<tbody id="recentCustomers"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers" class="page hidden">
+<div class="card">
+<h3>Add New Customer</h3>
+<input id="cName" placeholder="Customer Name">
+<input id="cMobile" placeholder="Mobile Number" type="tel">
+<input id="cAddress" placeholder="Full Address">
+<button onclick="addCustomer()">SAVE CUSTOMER</button>
+</div>
+
+<div class="card">
+<h3>Customer List</h3>
+<input id="customerSearch" placeholder="Search Customer..." oninput="renderCustomers()">
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th></tr>
+</thead>
+<tbody id="customerTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- NEW LOAN -->
+<section id="newLoan" class="page hidden">
+<div class="card">
+<h3>Give New Loan</h3>
+<select id="loanCustomer"></select>
+<input id="loanAmount" type="number" min="1" placeholder="Loan Amount ₹">
+<input id="loanRate" type="number" min="0" step="0.01" placeholder="Interest Rate (%)">
+<select id="loanPeriod">
+<option value="Monthly">Monthly</option>
+<option value="Daily">Daily</option>
+<option value="Yearly">Yearly</option>
+</select>
+<input id="loanDate" type="date">
+<input id="loanNote" placeholder="Remarks (Optional)">
+<button onclick="addLoan()">SAVE LOAN</button>
+</div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment" class="page hidden">
+<div class="card">
+<h3>Receive Payment</h3>
+<select id="paymentLoan" onchange="showLoanBalance()"></select>
+<div id="loanBalanceInfo" class="msg">Select a loan</div>
+<input id="principalPay" type="number" min="0" placeholder="Principal Received ₹" value="0">
+<input id="interestPay" type="number" min="0" placeholder="Interest Received ₹" value="0">
+<input id="paymentDate" type="date">
+<input id="paymentNote" placeholder="Payment Remarks">
+<button onclick="receivePayment()">SAVE PAYMENT</button>
+</div>
+</section>
+
+<!-- INTEREST -->
+<section id="interest" class="page hidden">
+<div class="card">
+<h3>Add Interest Due</h3>
+<select id="interestLoan"></select>
+<input id="interestAmount" type="number" min="1" placeholder="Interest Amount ₹">
+<input id="interestDate" type="date">
+<input id="interestNote" placeholder="Remarks">
+<button onclick="addInterest()">SAVE INTEREST DUE</button>
+</div>
+</section>
+
+<!-- LOANS -->
+<section id="loans" class="page hidden">
+<div class="card">
+<h3>All Loan Records</h3>
+<input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Interest Due</th>
+</tr>
+</thead>
+<tbody id="loanTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+
+<script>
+// =======================================
+// FIREBASE CONFIGURATION
+// Replace with your Firebase web config
+// =======================================
+
+const firebaseConfig = {
+apiKey: "PASTE_API_KEY",
+authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+projectId: "PASTE_PROJECT_ID",
+storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+appId: "PASTE_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let customers = [];
+let loans = [];
+let payments = [];
+let charges = [];
+
+function money(n){
+return "₹" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function today(){
+return new Date().toISOString().slice(0,10);
+}
+
+document.getElementById("loanDate").value=today();
+document.getElementById("paymentDate").value=today();
+document.getElementById("interestDate").value=today();
+
+function msg(id,text){
+document.getElementById(id).innerText=text;
+}
+
+async function register(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+try{
+if(!email || password.length<6){
+alert("Enter email and password (minimum 6 characters)");
+return;
+}
+await auth.createUserWithEmailAndPassword(email,password);
+alert("Admin account created successfully");
+}catch(e){
+alert(e.message);
+}
+}
+
+async function login(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+try{
+await auth.signInWithEmailAndPassword(email,password);
+}catch(e){
+msg("authMsg",e.message);
+}
+}
+
+async function logout(){
+await auth.signOut();
+}
+
+auth.onAuthStateChanged(async user=>{
+currentUser=user;
+
+if(user){
+document.getElementById("authSection").classList.add("hidden");
+document.getElementById("appSection").classList.remove("hidden");
+await loadData();
+}else{
+document.getElementById("authSection").classList.remove("hidden");
+document.getElementById("appSection").classList.add("hidden");
+}
+});
+
+function userCollection(name){
+return db.collection("users")
+.doc(currentUser.uid)
+.collection(name);
+}
+
+async function loadData(){
+try{
+const names=["customers","loans","payments","interestCharges"];
+
+const results=await Promise.all(
+names.map(name=>userCollection(name).get())
+);
+
+customers=results[0].docs.map(d=>({id:d.id,...d.data()}));
+loans=results[1].docs.map(d=>({id:d.id,...d.data()}));
+payments=results[2].docs.map(d=>({id:d.id,...d.data()}));
+charges=results[3].docs.map(d=>({id:d.id,...d.data()}));
+
+refreshApp();
+}catch(e){
+alert("Data loading error: "+e.message);
+}
+}
+
+function refreshApp(){
+renderDashboard();
+renderCustomers();
+renderLoans();
+fillSelects();
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+refreshApp();
+}
+
+function customerName(id){
+const c=customers.find(x=>x.id===id);
+return c?c.name:"Unknown";
+}
+
+function loanPaid(id){
+return payments.filter(p=>p.loanId===id)
+.reduce((s,p)=>s+Number(p.principal||0),0);
+}
+
+function loanInterestPaid(id){
+return payments.filter(p=>p.loanId===id)
+.reduce((s,p)=>s+Number(p.interest||0),0);
+}
+
+function loanInterestDue(id){
+const total=charges.filter(c=>c.loanId===id)
+.reduce((s,c)=>s+Number(c.amount||0),0);
+
+return Math.max(0,total-loanInterestPaid(id));
+}
+
+function loanPending(id){
+const l=loans.find(x=>x.id===id);
+if(!l)return 0;
+return Math.max(0,Number(l.amount||0)-loanPaid(id));
+}
+
+function renderDashboard(){
+const totalLoan=loans.reduce((s,l)=>s+Number(l.amount||0),0);
+const principal=payments.reduce((s,p)=>s+Number(p.principal||0),0);
+const interest=payments.reduce((s,p)=>s+Number(p.interest||0),0);
+const pending=loans.reduce((s,l)=>s+loanPending(l.id),0);
+const due=loans.reduce((s,l)=>s+loanInterestDue(l.id),0);
+
+document.getElementById("totalLoan").innerText=money(totalLoan);
+document.getElementById("totalPrincipal").innerText=money(principal);
+document.getElementById("pendingPrincipal").innerText=money(pending);
+document.getElementById("interestReceived").innerText=money(interest);
+document.getElementById("interestDueTotal").innerText=money(due);
+document.getElementById("customerCount").innerText=customers.length;
+
+document.getElementById("recentCustomers").innerHTML=
+customers.slice(-5).reverse().map(c=>{
+const amount=loans.filter(l=>l.customerId===c.id)
+.reduce((s,l)=>s+Number(l.amount||0),0);
+return `<tr>
+<td>${escapeHTML(c.name)}</td>
+<td>${escapeHTML(c.mobile||"")}</td>
+<td>${money(amount)}</td>
+</tr>`;
+}).join("");
+}
+
+function renderCustomers(){
+const q=(document.getElementById("customerSearch")?.value||"").toLowerCase();
+
+const list=customers.filter(c=>
+(c.name||"").toLowerCase().includes(q) ||
+(c.mobile||"").includes(q)
+);
+
+document.getElementById("customerTable").innerHTML=list.map(c=>{
+const total=loans.filter(l=>l.customerId===c.id)
+.reduce((s,l)=>s+Number(l.amount||0),0);
+
+const pending=loans.filter(l=>l.customerId===c.id)
+.reduce((s,l)=>s+loanPending(l.id),0);
+
+return `<tr>
+<td>${escapeHTML(c.name)}</td>
+<td>${escapeHTML(c.mobile||"")}</td>
+<td>${money(total)}</td>
+<td>${money(pending)}</td>
+</tr>`;
+}).join("");
+}
+
+function renderLoans(){
+const q=(document.getElementById("loanSearch")?.value||"").toLowerCase();
+
+const list=loans.filter(l=>
+customerName(l.customerId).toLowerCase().includes(q) ||
+(l.loanCode||"").toLowerCase().includes(q)
+);
+
+document.getElementById("loanTable").innerHTML=list.map(l=>`
+<tr>
+<td>${escapeHTML(l.loanCode||"")}</td>
+<td>${escapeHTML(customerName(l.customerId))}</td>
+<td>${money(l.amount)}</td>
+<td>${money(loanPaid(l.id))}</td>
+<td>${money(loanPending(l.id))}</td>
+<td>${money(loanInterestDue(l.id))}</td>
+</tr>
+`).join("");
+}
+
+function fillSelects(){
+const customerOptions=customers.map(c=>
+`<option value="${c.id}">${escapeHTML(c.name)} - ${escapeHTML(c.mobile||"")}</option>`
+).join("");
+
+document.getElementById("loanCustomer").innerHTML=
+'<option value="">Select Customer</option>'+customerOptions;
+
+const loanOptions=loans.map(l=>
+`<option value="${l.id}">${escapeHTML(l.loanCode||"")} - ${escapeHTML(customerName(l.customerId))} (${money(loanPending(l.id))} pending)</option>`
+).join("");
+
+document.getElementById("paymentLoan").innerHTML=
+'<option value="">Select Loan</option>'+loanOptions;
+
+document.getElementById("interestLoan").innerHTML=
+'<option value="">Select Loan</option>'+loanOptions;
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function addCustomer(){
+const name=document.getElementById("cName").value.trim();
+const mobile=document.getElementById("cMobile").value.trim();
+const address=document.getElementById("cAddress").value.trim();
+
+if(!name){
+alert("Enter customer name");
+return;
+}
+
+try{
+const ref=await userCollection("customers").add({
+name,mobile,address,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+
+customers.push({id:ref.id,name,mobile,address});
+document.getElementById("cName").value="";
+document.getElementById("cMobile").value="";
+document.getElementById("cAddress").value="";
+
+refreshApp();
+alert("Customer saved successfully");
+}catch(e){
+alert(e.message);
+}
+}
+
+async function addLoan(){
+const customerId=document.getElementById("loanCustomer").value;
+const amount=Number(document.getElementById("loanAmount").value);
+const rate=Number(document.getElementById("loanRate").value);
+const period=document.getElementById("loanPeriod").value;
+const date=document.getElementById("loanDate").value;
+const note=document.getElementById("loanNote").value.trim();
+
+if(!customerId || amount<=0 || !date || rate<0){
+alert("Enter valid loan details");
+return;
+}
+
+try{
+const loanCode="LN"+Date.now().toString().slice(-8);
+
+const data={
+customerId,amount,rate,period,date,note,loanCode,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+
+const ref=await userCollection("loans").add(data);
+loans.push({id:ref.id,...data});
+
+document.getElementById("loanAmount").value="";
+document.getElementById("loanRate").value="";
+document.getElementById("loanNote").value="";
+
+refreshApp();
+alert("Loan saved successfully");
+}catch(e){
+alert(e.message);
+}
+}
+
+function showLoanBalance(){
+const id=document.getElementById("paymentLoan").value;
+const l=loans.find(x=>x.id===id);
+
+if(!l){
+document.getElementById("loanBalanceInfo").innerText="Select a loan";
+return;
+}
+
+document.getElementById("loanBalanceInfo").innerText=
+"Principal Pending: "+money(loanPending(id))+
+" | Interest Due: "+money(loanInterestDue(id));
+}
+
+async function receivePayment(){
+const loanId=document.getElementById("paymentLoan").value;
+const principal=Number(document.getElementById("principalPay").value||0);
+const interest=Number(document.getElementById("interestPay").value||0);
+const date=document.getElementById("paymentDate").value;
+const note=document.getElementById("paymentNote").value.trim();
+
+if(!loanId || !date || principal<0 || interest<0 || principal+interest<=0){
+alert("Enter valid payment details");
+return;
+}
+
+if(principal>loanPending(loanId)){
+alert("Principal payment is greater than pending principal");
+return;
+}
+
+if(interest>loanInterestDue(loanId)){
+alert("Interest payment is greater than recorded interest due");
+return;
+}
+
+try{
+const data={
+loanId,principal,interest,date,note,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+
+const ref=await userCollection("payments").add(data);
+payments.push({id:ref.id,...data});
+
+document.getElementById("principalPay").value="0";
+document.getElementById("interestPay").value="0";
+document.getElementById("paymentNote").value="";
+
+refreshApp();
+showLoanBalance();
+alert("Payment saved successfully");
+}catch(e){
+alert(e.message);
+}
+}
+
+async function addInterest(){
+const loanId=document.getElementById("interestLoan").value;
+const amount=Number(document.getElementById("interestAmount").value);
+const date=document.getElementById("interestDate").value;
+const note=document.getElementById("interestNote").value.trim();
+
+if(!loanId || amount<=0 || !date){
+alert("Enter valid interest details");
+return;
+}
+
+try{
+const data={
+loanId,amount,date,note,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+
+const ref=await userCollection("interestCharges").add(data);
+charges.push({id:ref.id,...data});
+
+document.getElementById("interestAmount").value="";
+document.getElementById("interestNote").value="";
+
+refreshApp();
+alert("Interest due saved successfully");
+}catch(e){
+alert(e.message);
+}
+}
+</script>
+</body>
+</html>
