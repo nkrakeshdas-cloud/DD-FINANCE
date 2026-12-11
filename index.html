@@ -8,89 +8,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-
-header{
- background:#102b50;
- color:#fff;
- padding:18px;
- text-align:center;
- position:relative;
-}
-header h2{margin:0}
-
-/* Header Three Dot Menu */
-.header-menu{
- position:absolute;
- right:15px;
- top:50%;
- transform:translateY(-50%);
-}
-.header-menu .menu-trigger{
- width:38px;
- height:42px;
- padding:0;
- margin:0;
- background:transparent;
- color:#fff;
- font-size:30px;
- line-height:1;
- border-radius:8px;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.menu-dropdown{
- position:absolute;
- right:0;
- top:calc(100% + 8px);
- z-index:1000;
- min-width:150px;
- background:#fff;
- border:1px solid #dbe4ef;
- border-radius:9px;
- box-shadow:0 5px 18px #0002;
- padding:6px;
-}
-.menu-dropdown button{
- display:block;
- width:100%;
- margin:0 0 5px;
- padding:11px;
- text-align:left;
- border-radius:6px;
-}
-.menu-dropdown button:last-child{margin-bottom:0}
-
-.container{max-width:1150px;margin:auto;padding:15px}
-.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
-
-input,select,button,textarea{
- width:100%;
- padding:12px;
- margin:6px 0;
- border:1px solid #ccd5e0;
- border-radius:7px;
- font-size:15px;
-}
-button{background:#1456a0;color:#fff;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#475569}
-button.danger{background:#b91c1c}
-button.success{background:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b50;color:#fff;padding:18px;text-align:center}header h2{margin:0}
+.container{max-width:1150px;margin:auto;padding:15px}.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+input,select,button,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccd5e0;border-radius:7px;font-size:15px}
+button{background:#1456a0;color:#fff;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#475569}button.danger{background:#b91c1c}button.success{background:#15803d}
 button.small{width:auto;padding:7px 9px;margin:2px;font-size:12px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.stat{background:#eaf2ff;padding:15px;border-radius:10px}
-
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.stat{background:#eaf2ff;padding:15px;border-radius:10px}
 .welcome-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.welcome-info{display:flex;flex-direction:column;gap:4px}
-.welcome-role{font-size:14px;font-weight:700;color:#64748b}
-.welcome-name{font-size:20px;font-weight:800;color:#102b50}
-.welcome-phone{font-size:13px;color:#64748b}
-
+.welcome-info{display:flex;flex-direction:column;gap:4px}.welcome-role{font-size:14px;font-weight:700;color:#64748b}.welcome-name{font-size:20px;font-weight:800;color:#102b50}.welcome-phone{font-size:13px;color:#64748b}
 .donut-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
 .donut-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 5px;text-align:center;min-width:0;box-shadow:0 2px 7px #0000000a}
 .donut-label{font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:4px;color:#173d69}
@@ -99,156 +26,68 @@ button.small{width:auto;padding:7px 9px;margin:2px;font-size:12px}
 .donut-progress{fill:none;stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
 .donut-amount{font-size:10px;font-weight:800;fill:#172033;text-anchor:middle}
 .donut-percent{font-size:8px;fill:#64748b;text-anchor:middle}
-
-@media(max-width:360px){
- .donut-row{gap:5px}
- .donut-card{padding:8px 2px}
- .donut-label{font-size:12px}
- .donut-amount{font-size:9px}
-}
-
-.stat small{color:#52647b}
-.stat h3{margin:8px 0;color:#124b91}
-
-nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
-nav button{width:auto;flex:1;min-width:105px}
-
-.hidden{display:none!important}
-
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
-.tablewrap{overflow-x:auto}
-
-h3{color:#173d69}
-.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}
-.muted{color:#64748b;font-size:12px}
-.actions{min-width:145px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
-label{font-size:13px;color:#475569;display:block;margin-top:5px}
-
-.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
-.receipt h2,.receipt h3{text-align:center}
-.receipt table{font-size:14px}
-.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
-
+@media(max-width:360px){.donut-row{gap:5px}.donut-card{padding:8px 2px}.donut-label{font-size:12px}.donut-amount{font-size:9px}}
+.stat small{color:#52647b}.stat h3{margin:8px 0;color:#124b91}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+nav button{width:auto;flex:1;min-width:105px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.tablewrap{overflow-x:auto}
+h3{color:#173d69}.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8px 0}.muted{color:#64748b;font-size:12px}
+.actions{min-width:145px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
+label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
+.receipt h2,.receipt h3{text-align:center}.receipt table{font-size:14px}.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
+.agreement-link{padding:0 0 12px}.agreement-link button{width:100%;background:#0d3765;letter-spacing:.5px}
 .agreement-paper{max-width:850px;margin:10px auto;background:#fff;border:1px solid #d7e0eb;padding:22px;color:#172033;box-shadow:0 3px 12px #00000012}
 .agreement-logo{display:block;width:100%;max-height:145px;object-fit:contain;margin:0 auto 12px}
-.agreement-paper h2,.agreement-paper h3{text-align:center;color:#123d70}
-.agreement-paper h2{margin:8px 0 3px;font-size:24px}
-.agreement-paper h3{margin:4px 0 16px;font-size:17px}
+.agreement-paper h2,.agreement-paper h3{text-align:center;color:#123d70}.agreement-paper h2{margin:8px 0 3px;font-size:24px}.agreement-paper h3{margin:4px 0 16px;font-size:17px}
 .agreement-paper .ag-band{background:#123d70;color:#fff;padding:8px 10px;border-radius:5px;font-weight:bold;margin:16px 0 8px}
-.agreement-paper .ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.agreement-paper table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-.agreement-paper th,.agreement-paper td{border:1px solid #9eafc4;padding:8px;text-align:left}
-.agreement-paper .ag-sign{display:flex;justify-content:space-between;gap:25px;margin-top:65px}
-.agreement-paper .ag-sign>div{width:48%;border-top:1px solid #333;text-align:center;padding-top:8px}
-.agreement-actions{display:flex;gap:8px;flex-wrap:wrap}
-.agreement-actions button{flex:1;min-width:130px}
+.agreement-paper .ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.agreement-paper table{width:100%;border-collapse:collapse;margin:8px 0 14px}.agreement-paper th,.agreement-paper td{border:1px solid #9eafc4;padding:8px;text-align:left}.agreement-paper .ag-sign{display:flex;justify-content:space-between;gap:25px;margin-top:65px}.agreement-paper .ag-sign>div{width:48%;border-top:1px solid #333;text-align:center;padding-top:8px}.agreement-actions{display:flex;gap:8px;flex-wrap:wrap}.agreement-actions button{flex:1;min-width:130px}
+@media(max-width:600px){.agreement-paper{padding:12px}.agreement-paper .ag-grid{grid-template-columns:1fr}.agreement-paper .ag-sign{gap:15px}.agreement-paper .ag-sign>div{font-size:12px}}
+@media print{body{background:#fff}.no-print,header,.container>*:not(#receiptPrint){display:none!important}#receiptPrint{display:block!important}.receipt{border:0;max-width:none}}
+@media print{body{background:#fff}.no-print,header,.container>*:not(#receiptPrint){display:none!important}#receiptPrint{display:block!important}.receipt{border:0;max-width:none}}
 
-@media(max-width:600px){
- .agreement-paper{padding:12px}
- .agreement-paper .ag-grid{grid-template-columns:1fr}
- .agreement-paper .ag-sign{gap:15px}
- .agreement-paper .ag-sign>div{font-size:12px}
-}
-
-@media print{
- body{background:#fff}
- .no-print,header,.container>*:not(#receiptPrint){display:none!important}
- #receiptPrint{display:block!important}
- .receipt{border:0;max-width:none}
-}
+.header-menu{position:absolute;right:15px;top:50%;transform:translateY(-50%)}
+.header-menu .menu-trigger{width:38px;height:42px;padding:0;margin:0;background:transparent;color:#fff;font-size:30px;line-height:1;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.menu-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:1000;min-width:150px;background:#fff;border:1px solid #dbe4ef;border-radius:9px;box-shadow:0 5px 18px #0002;padding:6px}
+.menu-dropdown button{display:block;width:100%;margin:0 0 5px;padding:11px;text-align:left;border-radius:6px}
+.menu-dropdown button:last-child{margin-bottom:0}
 </style>
 </head>
-
 <body>
-
 <header>
  <h2>DD FINANCE</h2>
  <small>Customer &amp; Loan Management System</small>
-
  <div class="header-menu">
-  <button type="button" class="menu-trigger"
-   aria-label="Menu" aria-expanded="false"
-   onclick="toggleTopMenu(event)">⋮</button>
-
+  <button type="button" class="menu-trigger" aria-label="Menu" aria-expanded="false" onclick="toggleTopMenu(event)">⋮</button>
   <div id="topMenuDropdown" class="menu-dropdown hidden">
    <button type="button" class="danger" onclick="menuLogout()">LOGOUT</button>
    <button type="button" onclick="menuAgreement()">AGREEMENT</button>
   </div>
  </div>
 </header>
-
 <div class="container">
-
 <div id="authSection" class="card">
 <h3>Admin Login</h3>
 <input id="displayName" type="text" placeholder="Your Name (Admin / Staff Name)" autocomplete="name">
 <input id="email" type="email" placeholder="Email Address" autocomplete="username">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button onclick="login()">LOGIN</button>
-<button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
+<button onclick="login()">LOGIN</button><button class="secondary" onclick="register()">CREATE ADMIN ACCOUNT</button>
 <p id="authMsg" class="muted"></p>
 </div>
-
 <div id="appSection" class="hidden">
-
-<!-- Welcome Card -->
-<div class="card welcome-card">
- <div class="welcome-info">
-  <span class="welcome-role" id="welcomeRole">Welcome Admin</span>
-  <span class="welcome-name" id="welcomeName">Rakesh Das</span>
-  <span class="welcome-phone" id="welcomePhone"></span>
- </div>
-</div>
-
+<div class="card welcome-card"><div class="welcome-info"><span class="welcome-role" id="welcomeRole">Welcome Admin</span><span class="welcome-name" id="welcomeName">Rakesh Das</span><span class="welcome-phone" id="welcomePhone"></span></div></div>
 <nav>
-<button onclick="showPage('dashboard')">Dashboard</button>
-<button onclick="showPage('customers')">Customers</button>
-<button onclick="showPage('newLoan')">New Loan</button>
-<button onclick="showPage('payment')">Payment</button>
-<button onclick="showPage('interest')">Interest Due</button>
-<button onclick="showPage('loans')">All Loans</button>
+<button onclick="showPage('dashboard')">Dashboard</button><button onclick="showPage('customers')">Customers</button>
+<button onclick="showPage('newLoan')">New Loan</button><button onclick="showPage('payment')">Payment</button>
+<button onclick="showPage('interest')">Interest Due</button><button onclick="showPage('loans')">All Loans</button>
 <button onclick="showPage('history')">Payments &amp; Receipts</button>
 </nav>
 
 <section id="dashboard" class="page">
 <div class="donut-row">
-
- <div class="donut-card">
-  <div class="donut-label">NLG</div>
-  <svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLG">
-   <circle class="donut-track" cx="50" cy="50" r="38"></circle>
-   <circle id="nlgRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#3987e8" stroke-dasharray="238.76" stroke-dashoffset="0"></circle>
-   <text id="nlgAmount" class="donut-amount" x="50" y="48">₹0</text>
-   <text id="nlgPercent" class="donut-percent" x="50" y="61">100%</text>
-  </svg>
- </div>
-
- <div class="donut-card">
-  <div class="donut-label">NLC</div>
-  <svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLC">
-   <circle class="donut-track" cx="50" cy="50" r="38"></circle>
-   <circle id="nlcRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#22aa6e" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
-   <text id="nlcAmount" class="donut-amount" x="50" y="48">₹0</text>
-   <text id="nlcPercent" class="donut-percent" x="50" y="61">0%</text>
-  </svg>
- </div>
-
- <div class="donut-card">
-  <div class="donut-label">NLCB</div>
-  <svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLCB">
-   <circle class="donut-track" cx="50" cy="50" r="38"></circle>
-   <circle id="nlcbRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#e6962d" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
-   <text id="nlcbAmount" class="donut-amount" x="50" y="48">₹0</text>
-   <text id="nlcbPercent" class="donut-percent" x="50" y="61">0%</text>
-  </svg>
- </div>
-
+ <div class="donut-card"><div class="donut-label">NLG</div><svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLG"><circle class="donut-track" cx="50" cy="50" r="38"></circle><circle id="nlgRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#3987e8" stroke-dasharray="238.76" stroke-dashoffset="0"></circle><text id="nlgAmount" class="donut-amount" x="50" y="48">₹0</text><text id="nlgPercent" class="donut-percent" x="50" y="61">100%</text></svg></div>
+ <div class="donut-card"><div class="donut-label">NLC</div><svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLC"><circle class="donut-track" cx="50" cy="50" r="38"></circle><circle id="nlcRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#22aa6e" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle><text id="nlcAmount" class="donut-amount" x="50" y="48">₹0</text><text id="nlcPercent" class="donut-percent" x="50" y="61">0%</text></svg></div>
+ <div class="donut-card"><div class="donut-label">NLCB</div><svg class="donut-svg" viewBox="0 0 100 100" aria-label="NLCB"><circle class="donut-track" cx="50" cy="50" r="38"></circle><circle id="nlcbRing" class="donut-progress" cx="50" cy="50" r="38" stroke="#e6962d" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle><text id="nlcbAmount" class="donut-amount" x="50" y="48">₹0</text><text id="nlcbPercent" class="donut-percent" x="50" y="61">0%</text></svg></div>
 </div>
-
-<h3>Management Your Customer</h3>
-<div class="grid">
+<h3>Management Your Customer</h3><div class="grid">
 <div class="stat"><small>Total Loan Given</small><h3 id="totalLoan">₹0</h3></div>
 <div class="stat"><small>Principal Received</small><h3 id="totalPrincipal">₹0</h3></div>
 <div class="stat"><small>Pending Principal</small><h3 id="pendingPrincipal">₹0</h3></div>
@@ -256,177 +95,72 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}
 <div class="stat"><small>Interest Due</small><h3 id="interestDueTotal">₹0</h3></div>
 <div class="stat"><small>Total Customers</small><h3 id="customerCount">0</h3></div>
 </div>
-
-<div class="card">
-<h3>Recent Customers</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th></tr></thead>
-<tbody id="recentCustomers"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><h3>Recent Customers</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th></tr></thead><tbody id="recentCustomers"></tbody></table></div></div>
 </section>
 
 <section id="customers" class="page">
-<div class="card">
-<h3 id="customerFormTitle">Add New Customer</h3>
-
-<label>Customer Name</label>
-<input id="cName" placeholder="Customer Name" autocomplete="name" oninput="validateAccountHolder(false)">
-
-<label>Mobile Number</label>
-<input id="cMobile" placeholder="Mobile Number" type="tel" autocomplete="tel">
-
-<label>Full Address</label>
-<textarea id="cAddress" placeholder="Full Address" rows="2"></textarea>
-
+<div class="card"><h3 id="customerFormTitle">Add New Customer</h3>
+<label>Customer Name</label><input id="cName" placeholder="Customer Name" autocomplete="name" oninput="validateAccountHolder(false)">
+<label>Mobile Number</label><input id="cMobile" placeholder="Mobile Number" type="tel" autocomplete="tel">
+<label>Full Address</label><textarea id="cAddress" placeholder="Full Address" rows="2"></textarea>
 <h3 style="margin-top:18px">Customer Bank Details</h3>
-
-<label>Select Bank Name</label>
-<select id="cBank"><option value="">Select Bank Name</option></select>
-
-<label>Account Holder Name</label>
-<input id="cAccountHolder" placeholder="Account Holder Name" autocomplete="off" oninput="validateAccountHolder(false)" onblur="validateAccountHolder(true)">
-
+<label>Select Bank Name</label><select id="cBank"><option value="">Select Bank Name</option></select>
+<label>Account Holder Name</label><input id="cAccountHolder" placeholder="Account Holder Name" autocomplete="off" oninput="validateAccountHolder(false)" onblur="validateAccountHolder(true)">
 <div id="accountHolderError" class="muted" style="color:#b91c1c;display:none">Please enter valid customer name</div>
-
-<label>Branch Name</label>
-<input id="cBranch" placeholder="Branch Name">
-
-<label>IFSC Code</label>
-<input id="cIfsc" placeholder="e.g. SBIN0001234" maxlength="11" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()">
-
-<label>Account Number</label>
-<input id="cAccountNumber" placeholder="Account Number" inputmode="numeric" autocomplete="off">
-
-<button id="customerSaveBtn" onclick="saveCustomer()">SAVE CUSTOMER</button>
-<button id="customerCancelBtn" class="secondary hidden" onclick="cancelCustomerEdit()">CANCEL EDIT</button>
-</div>
-
-<div class="card">
-<h3>Customer List</h3>
-<input id="customerSearch" placeholder="Search Customer..." oninput="renderCustomers()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th><th>Actions</th></tr></thead>
-<tbody id="customerTable"></tbody>
-</table>
-</div>
-</div>
+<label>Branch Name</label><input id="cBranch" placeholder="Branch Name">
+<label>IFSC Code</label><input id="cIfsc" placeholder="e.g. SBIN0001234" maxlength="11" autocapitalize="characters" oninput="this.value=this.value.toUpperCase()">
+<label>Account Number</label><input id="cAccountNumber" placeholder="Account Number" inputmode="numeric" autocomplete="off">
+<button id="customerSaveBtn" onclick="saveCustomer()">SAVE CUSTOMER</button><button id="customerCancelBtn" class="secondary hidden" onclick="cancelCustomerEdit()">CANCEL EDIT</button></div>
+<div class="card"><h3>Customer List</h3><input id="customerSearch" placeholder="Search Customer..." oninput="renderCustomers()">
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>Mobile</th><th>Total Loan</th><th>Pending</th><th>Actions</th></tr></thead><tbody id="customerTable"></tbody></table></div></div>
 </section>
 
 <section id="newLoan" class="page">
-<div class="card">
-<h3 id="loanFormTitle">Give New Loan</h3>
-<input type="hidden" id="editLoanId">
-
-<label>Customer</label>
-<select id="loanCustomer"></select>
-
-<div class="formgrid">
-<div><label>Loan Amount (₹)</label><input id="loanAmount" type="number" min="1" placeholder="Loan Amount"></div>
+<div class="card"><h3 id="loanFormTitle">Give New Loan</h3><input type="hidden" id="editLoanId">
+<label>Customer</label><select id="loanCustomer"></select>
+<div class="formgrid"><div><label>Loan Amount (₹)</label><input id="loanAmount" type="number" min="1" placeholder="Loan Amount"></div>
 <div><label>Interest Rate (%)</label><input id="loanRate" type="number" min="0" step="0.01" placeholder="Interest Rate"></div>
 <div><label>Interest Period</label><select id="loanPeriod"><option value="Monthly">Monthly</option><option value="Daily">Daily</option><option value="Yearly">Yearly</option></select></div>
 <div><label>Loan Date</label><input id="loanDate" type="date"></div>
 <div><label>Next Due Date</label><input id="loanDueDate" type="date"></div>
-<div><label>Expected Repayment Amount (₹)</label><input id="loanExpected" type="number" min="0" placeholder="Expected amount"></div>
-</div>
-
-<input id="loanNote" placeholder="Remarks (Optional)">
-<button onclick="saveLoan()">SAVE LOAN</button>
-<button id="loanCancelBtn" class="secondary hidden" onclick="cancelLoanEdit()">CANCEL EDIT</button>
-</div>
+<div><label>Expected Repayment Amount (₹)</label><input id="loanExpected" type="number" min="0" placeholder="Expected amount"></div></div>
+<input id="loanNote" placeholder="Remarks (Optional)"><button onclick="saveLoan()">SAVE LOAN</button>
+<button id="loanCancelBtn" class="secondary hidden" onclick="cancelLoanEdit()">CANCEL EDIT</button></div>
 </section>
 
 <section id="payment" class="page">
-<div class="card">
-<h3>Receive Payment</h3>
-<select id="paymentLoan" onchange="showLoanBalance()"></select>
+<div class="card"><h3>Receive Payment</h3><select id="paymentLoan" onchange="showLoanBalance()"></select>
 <div id="loanBalanceInfo" class="msg">Select a loan</div>
-
-<div class="formgrid">
-<div><label>Principal Received (₹)</label><input id="principalPay" type="number" min="0" value="0"></div>
+<div class="formgrid"><div><label>Principal Received (₹)</label><input id="principalPay" type="number" min="0" value="0"></div>
 <div><label>Interest Received (₹)</label><input id="interestPay" type="number" min="0" value="0"></div>
-<div><label>Payment Date</label><input id="paymentDate" type="date"></div>
-</div>
-
-<input id="paymentNote" placeholder="Payment Remarks">
-<button id="paymentSaveBtn" onclick="receivePayment()">SAVE PAYMENT &amp; GENERATE RECEIPT</button>
-<button id="paymentCancelBtn" class="secondary hidden" onclick="cancelPaymentEdit()">CANCEL EDIT</button>
-</div>
+<div><label>Payment Date</label><input id="paymentDate" type="date"></div></div>
+<input id="paymentNote" placeholder="Payment Remarks"><button id="paymentSaveBtn" onclick="receivePayment()">SAVE PAYMENT &amp; GENERATE RECEIPT</button><button id="paymentCancelBtn" class="secondary hidden" onclick="cancelPaymentEdit()">CANCEL EDIT</button></div>
 </section>
 
 <section id="interest" class="page">
-<div class="card">
-<h3>Add Interest Due</h3>
-<select id="interestLoan"></select>
-<div class="formgrid">
-<div><label>Interest Amount (₹)</label><input id="interestAmount" type="number" min="1" placeholder="Interest Amount"></div>
-<div><label>Due Date</label><input id="interestDate" type="date"></div>
-</div>
-<input id="interestNote" placeholder="Remarks">
-<button onclick="addInterest()">SAVE INTEREST DUE</button>
-</div>
-
-<div class="card">
-<h3>Interest Due Records</h3>
-<div class="tablewrap">
-<table>
-<thead><tr><th>Customer / Loan</th><th>Date</th><th>Amount</th><th>Pending</th><th>Action</th></tr></thead>
-<tbody id="interestTable"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><h3>Add Interest Due</h3><select id="interestLoan"></select>
+<div class="formgrid"><div><label>Interest Amount (₹)</label><input id="interestAmount" type="number" min="1" placeholder="Interest Amount"></div>
+<div><label>Due Date</label><input id="interestDate" type="date"></div></div>
+<input id="interestNote" placeholder="Remarks"><button onclick="addInterest()">SAVE INTEREST DUE</button></div>
+<div class="card"><h3>Interest Due Records</h3><div class="tablewrap"><table><thead><tr><th>Customer / Loan</th><th>Date</th><th>Amount</th><th>Pending</th><th>Action</th></tr></thead><tbody id="interestTable"></tbody></table></div></div>
 </section>
 
 <section id="loans" class="page">
-<div class="card">
-<h3>All Loan Records</h3>
-<input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Next Due</th><th>Expected</th><th>Interest Due</th><th>Actions</th></tr></thead>
-<tbody id="loanTable"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><h3>All Loan Records</h3><input id="loanSearch" placeholder="Search Customer or Loan ID..." oninput="renderLoans()">
+<div class="tablewrap"><table><thead><tr><th>Loan ID</th><th>Customer</th><th>Amount</th><th>Received</th><th>Pending</th><th>Next Due</th><th>Expected</th><th>Interest Due</th><th>Actions</th></tr></thead><tbody id="loanTable"></tbody></table></div></div>
 </section>
 
 <section id="history" class="page">
-<div class="card">
-<h3>Payments &amp; Receipts</h3>
-<input id="paymentSearch" placeholder="Search receipt, customer or loan..." oninput="renderPayments()">
-<div class="tablewrap">
-<table>
-<thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Principal</th><th>Interest</th><th>Total</th><th>Actions</th></tr></thead>
-<tbody id="paymentTable"></tbody>
-</table>
-</div>
-</div>
+<div class="card"><h3>Payments &amp; Receipts</h3><input id="paymentSearch" placeholder="Search receipt, customer or loan..." oninput="renderPayments()">
+<div class="tablewrap"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Customer</th><th>Principal</th><th>Interest</th><th>Total</th><th>Actions</th></tr></thead><tbody id="paymentTable"></tbody></table></div></div>
 </section>
 
 <section id="agreements" class="page hidden">
-<div class="card">
-<h3>Loan Agreements</h3>
-<p class="muted">Select a customer name to open that customer's loan agreement.</p>
-<input id="agreementSearch" placeholder="Search customer or loan ID..." oninput="renderAgreements()">
-<div id="agreementList"></div>
-</div>
-
-<div id="agreementDetailCard" class="card hidden">
-<div class="agreement-actions no-print">
-<button class="secondary" onclick="backToAgreementList()">BACK TO LIST</button>
-<button onclick="downloadAgreementPDF(activeAgreementLoanId)">DOWNLOAD PDF</button>
-<button class="success" onclick="printAgreement(activeAgreementLoanId)">PRINT AGREEMENT</button>
-</div>
-<div id="agreementPreview"></div>
-</div>
+ <div class="card"><h3>Loan Agreements</h3><p class="muted">Select a customer name to open that customer's loan agreement.</p><input id="agreementSearch" placeholder="Search customer or loan ID..." oninput="renderAgreements()"><div id="agreementList"></div></div>
+ <div id="agreementDetailCard" class="card hidden"><div class="agreement-actions no-print"><button class="secondary" onclick="backToAgreementList()">BACK TO LIST</button><button onclick="downloadAgreementPDF(activeAgreementLoanId)">DOWNLOAD PDF</button><button class="success" onclick="printAgreement(activeAgreementLoanId)">PRINT AGREEMENT</button></div><div id="agreementPreview"></div></div>
 </section>
-
 <div id="receiptPrint" class="hidden"></div>
-</div>
-</div>
+</div></div>
 
 <script>
 const firebaseConfig = {
@@ -438,1001 +172,216 @@ const firebaseConfig = {
   appId: "1:975745500602:web:9667da531e82b2aafe8983",
   measurementId: "G-RYESVQ0WGM"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(), db=firebase.firestore();
-
+const ADMIN_UID="3P1MFgF01DfIebBCsc7IEi0pVL73";
+const STAFF_UID="jb3S4u7iOTVASd2FEERaRLRuknN2";
 let currentUser=null, customers=[], loans=[], payments=[], charges=[];
 let editingCustomerId=null, editingLoanId=null, editingPaymentId=null;
 
 const $=id=>document.getElementById(id);
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-}
-
-function userCollection(name){
- return db.collection("users").doc(currentUser.uid).collection(name)
-}
-
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isAdmin(){return !!currentUser && currentUser.uid===ADMIN_UID}
+function isStaff(){return !!currentUser && currentUser.uid===STAFF_UID}
+function hasAccess(){return isAdmin()||isStaff()}
+function requireAdmin(){if(!isAdmin()){alert("Only Admin can edit or delete records.");return false}return true}
+function userCollection(name){return db.collection("sharedData").doc("main").collection(name)}
+function profileCollection(){return db.collection("users").doc(currentUser.uid).collection("profile")}
 const BANK_NAMES=["State Bank of India", "Bank of Baroda", "Punjab National Bank", "Canara Bank", "Union Bank of India", "Bank of India", "Indian Bank", "Central Bank of India", "UCO Bank", "Bank of Maharashtra", "Punjab & Sind Bank", "Indian Overseas Bank", "HDFC Bank", "ICICI Bank", "Axis Bank", "Kotak Mahindra Bank", "IndusInd Bank", "Yes Bank", "IDFC FIRST Bank", "Federal Bank", "Bandhan Bank", "RBL Bank", "South Indian Bank", "Karur Vysya Bank", "City Union Bank", "Karnataka Bank", "Tamilnad Mercantile Bank", "CSB Bank", "DCB Bank", "Jammu & Kashmir Bank", "IDBI Bank", "AU Small Finance Bank", "Ujjivan Small Finance Bank", "Equitas Small Finance Bank", "Jana Small Finance Bank", "ESAF Small Finance Bank", "Suryoday Small Finance Bank", "Utkarsh Small Finance Bank", "Slice Small Finance Bank", "Capital Small Finance Bank", "North East Small Finance Bank", "Unity Small Finance Bank", "Shivalik Small Finance Bank", "Fincare Small Finance Bank", "Paytm Payments Bank", "Airtel Payments Bank", "India Post Payments Bank", "Fino Payments Bank", "NSDL Payments Bank", "Jio Payments Bank", "Assam Gramin Vikash Bank", "Arunachal Pradesh Rural Bank", "Tripura Gramin Bank", "Meghalaya Rural Bank", "Mizoram Rural Bank", "Nagaland Rural Bank", "Manipur Rural Bank", "Baroda UP Bank", "Uttar Pradesh Gramin Bank", "Bihar Gramin Bank", "Bangiya Gramin Vikash Bank", "Paschim Banga Gramin Bank", "Odisha Gramya Bank", "Odisha Utkal Grameen Bank", "Andhra Pradesh Grameena Vikas Bank", "Andhra Pragathi Grameena Bank", "Telangana Grameena Bank", "Karnataka Gramin Bank", "Karnataka Vikas Grameena Bank", "Kerala Gramin Bank", "Tamil Nadu Grama Bank", "Madhya Pradesh Gramin Bank", "Rajasthan Marudhara Gramin Bank", "Maharashtra Gramin Bank", "Chhattisgarh Rajya Gramin Bank", "Himachal Pradesh Gramin Bank", "J&K Grameen Bank", "Punjab Gramin Bank", "Sarva Haryana Gramin Bank", "Uttarakhand Gramin Bank", "Baroda Rajasthan Kshetriya Gramin Bank", "Other Bank"];
-
-function loadBankOptions(){
- const select=$("cBank");
- if(!select)return;
- select.innerHTML='<option value="">Select Bank Name</option>'+BANK_NAMES.map(b=>`<option value="${safe(b)}">${safe(b)}</option>`).join('');
-}
-
-function normalizedName(v){
- return String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
-}
-
-function validateAccountHolder(showMessage=true){
- const customer=normalizedName($("cName").value);
- const holder=normalizedName($("cAccountHolder").value);
- const error=$("accountHolderError");
- const mismatch=holder.length>0&&customer.length>0&&holder!==customer;
- error.style.display=(mismatch&&showMessage)?'block':'none';
- return !mismatch;
-}
+function loadBankOptions(){const select=$("cBank");if(!select)return;select.innerHTML='<option value="">Select Bank Name</option>'+BANK_NAMES.map(b=>`<option value="${safe(b)}">${safe(b)}</option>`).join('');}
+function normalizedName(v){return String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();}
+function validateAccountHolder(showMessage=true){const customer=normalizedName($("cName").value),holder=normalizedName($("cAccountHolder").value),error=$("accountHolderError");const mismatch=holder.length>0&&customer.length>0&&holder!==customer;error.style.display=(mismatch&&showMessage)?'block':'none';return !mismatch;}
 
 let currentPage="dashboard";
-
 function showPage(id,addHistory=true){
- const target=$(id);
- if(!target)return;
- if(addHistory && currentPage!==id){
-  history.pushState({ddPage:id},"", "#"+id)
- }
+ const target=$(id);if(!target)return;
+ if(addHistory && currentPage!==id){history.pushState({ddPage:id},"", "#"+id)}
  currentPage=id;
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
- target.classList.remove("hidden");
- refreshApp();
- window.scrollTo(0,0);
+ target.classList.remove("hidden");refreshApp();window.scrollTo(0,0);
 }
-
+// Android phone Back button: return to the previous section in the app.
 window.addEventListener("popstate",function(event){
- if(event.state && event.state.ddPage){
-  showPage(event.state.ddPage,false);
- }else if(currentUser){
-  showPage("dashboard",false);
- }
+ if(event.state && event.state.ddPage){showPage(event.state.ddPage,false);}
+ else if(currentUser){showPage("dashboard",false);}
 });
-
 function goDashboard(){showPage("dashboard")}
-
-function customerName(id){
- const c=customers.find(x=>x.id===id);
- return c?c.name:"Unknown"
-}
-
-function loanPaid(id,excludeId=null){
- return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.principal||0),0)
-}
-
-function loanInterestPaid(id,excludeId=null){
- return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.interest||0),0)
-}
-
-function loanInterestTotal(id){
- return charges.filter(c=>c.loanId===id).reduce((s,c)=>s+Number(c.amount||0),0)
-}
-
-function loanInterestDue(id,excludeId=null){
- return Math.max(0,loanInterestTotal(id)-loanInterestPaid(id,excludeId))
-}
-
-function loanPending(id){
- const l=loans.find(x=>x.id===id);
- return l?Math.max(0,Number(l.amount||0)-loanPaid(id)):0
-}
-
-function loanTotal(id){
- const l=loans.find(x=>x.id===id);
- return l?Number(l.amount||0):0
-}
-
-function refreshApp(){
- renderDashboard();
- renderCustomers();
- renderLoans();
- renderPayments();
- renderInterest();
- renderAgreements();
- fillSelects();
-}
-
+function customerName(id){const c=customers.find(x=>x.id===id);return c?c.name:"Unknown"}
+function loanPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.principal||0),0)}
+function loanInterestPaid(id,excludeId=null){return payments.filter(p=>p.loanId===id&&p.id!==excludeId).reduce((s,p)=>s+Number(p.interest||0),0)}
+function loanInterestTotal(id){return charges.filter(c=>c.loanId===id).reduce((s,c)=>s+Number(c.amount||0),0)}
+function loanInterestDue(id,excludeId=null){return Math.max(0,loanInterestTotal(id)-loanInterestPaid(id,excludeId))}
+function loanPending(id){const l=loans.find(x=>x.id===id);return l?Math.max(0,Number(l.amount||0)-loanPaid(id)):0}
+function loanTotal(id){const l=loans.find(x=>x.id===id);return l?Number(l.amount||0):0}
+function refreshApp(){renderDashboard();renderCustomers();renderLoans();renderPayments();renderInterest();renderAgreements();fillSelects()}
 function updateWelcome(displayName,mobile){
- const clean=(displayName||"").trim();
- const isAdmin=clean.toLowerCase()==="rakesh das";
- const isStaff=clean.toLowerCase()==="nayana sonowal";
- $("welcomeRole").innerText=isAdmin?"Welcome Admin":"Welcome Staff";
- $("welcomeName").innerText=clean||(isAdmin?"Rakesh Das":"Staff");
- const phone=mobile||(isStaff?"7896530701":"");
- $("welcomePhone").innerText=phone;
- $("welcomePhone").classList.toggle("hidden",!phone);
+ const admin=isAdmin();
+ $("welcomeRole").innerText=admin?"Welcome Admin":"Welcome Staff";
+ $("welcomeName").innerText=admin?"Rakesh Das":(displayName||"Staff");
+ $("welcomePhone").innerText=mobile||"";
+ $("welcomePhone").classList.toggle("hidden",!mobile);
 }
 
 function setDonut(ringId,amountId,percentId,value,percent){
- const circumference=2*Math.PI*38;
- const clamped=Math.max(0,Math.min(100,Number(percent)||0));
+ const circumference=2*Math.PI*38,clamped=Math.max(0,Math.min(100,Number(percent)||0));
  $(ringId).style.strokeDasharray=String(circumference);
  $(ringId).style.strokeDashoffset=String(circumference*(1-clamped/100));
  $(amountId).textContent=money(value);
  $(percentId).textContent=clamped.toFixed(0)+"%";
 }
-
 function msg(id,t){$(id).innerText=t}
 
 loadBankOptions();
-$("loanDate").value=today();
-$("paymentDate").value=today();
-$("interestDate").value=today();
-
+$("loanDate").value=today();$("paymentDate").value=today();$("interestDate").value=today();
 auth.onAuthStateChanged(async user=>{
  currentUser=user;
  if(user){
+   if(!hasAccess()){
+    msg("authMsg","This account is not authorized to access DD FINANCE.");
+    await auth.signOut();
+    return;
+   }
    $("authSection").classList.add("hidden");
    $("appSection").classList.remove("hidden");
-
-   let displayName=(user.displayName||"").trim(), mobile="";
-
+   let displayName=isAdmin()?"Rakesh Das":(user.displayName||"Staff"), mobile="";
    try{
-     const profile=await userCollection("profile").doc("main").get();
+     const profile=await profileCollection().doc("main").get();
      if(profile.exists){
        const profileData=profile.data();
-       if(profileData.displayName)displayName=profileData.displayName;
+       if(profileData.displayName && isStaff())displayName=profileData.displayName;
        mobile=profileData.mobile||profileData.phone||"";
+     }else if(displayName){
+       await profileCollection().doc("main").set({displayName});
      }
-     else if(displayName){
-       await userCollection("profile").doc("main").set({displayName});
-     }
-   }catch(e){
-     console.warn("Profile read:",e)
-   }
-
+   }catch(e){console.warn("Profile read:",e)}
    updateWelcome(displayName,mobile);
    await loadData();
    currentPage="dashboard";
    history.replaceState({ddPage:"dashboard",ddRoot:true},"", "#dashboard");
    showPage("dashboard",false);
-
  }else{
   $("authSection").classList.remove("hidden");
-  $("appSection").classList.add("hidden")
+  $("appSection").classList.add("hidden");
  }
 });
 
 async function register(){
- const displayName=$("displayName").value.trim();
- const email=$("email").value.trim();
- const password=$("password").value;
-
- if(!displayName){alert("Enter your name first.");return}
- if(!email||password.length<6){
-  alert("Enter email and password (minimum 6 characters).");
-  return
- }
-
- try{
-   const credential=await auth.createUserWithEmailAndPassword(email,password);
-   await credential.user.updateProfile({displayName});
-   await db.collection("users").doc(credential.user.uid).collection("profile").doc("main").set({
-    displayName,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-   updateWelcome(displayName,"");
-   alert("Account created successfully.");
- }catch(e){
-  msg("authMsg",e.message)
- }
+ alert("Account creation is disabled. Only the approved Admin and Staff accounts can sign in.");
 }
+const createAccountButton=document.querySelector('button[onclick="register()"]');
+if(createAccountButton)createAccountButton.classList.add("hidden");
 
 async function login(){
- try{
-  await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)
- }catch(e){
-  msg("authMsg",e.message)
- }
+ try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}
+ catch(e){msg("authMsg",e.message)}
 }
-
-async function logout(){
- history.replaceState(null,"",location.pathname);
- await auth.signOut()
-}
-
-/* Three-dot menu functions */
 function toggleTopMenu(event){
- event.stopPropagation();
-
- const menu=$("topMenuDropdown");
- const trigger=document.querySelector(".menu-trigger");
- const isHidden=menu.classList.contains("hidden");
-
- if(isHidden){
-  menu.classList.remove("hidden");
-  trigger.setAttribute("aria-expanded","true");
- }else{
-  menu.classList.add("hidden");
-  trigger.setAttribute("aria-expanded","false");
- }
+ if(event)event.stopPropagation();
+ const menu=$("topMenuDropdown"),trigger=document.querySelector(".menu-trigger");
+ if(!menu)return;
+ const opening=menu.classList.contains("hidden");
+ menu.classList.toggle("hidden");
+ if(trigger)trigger.setAttribute("aria-expanded",String(opening));
 }
-
 function closeTopMenu(){
- const menu=$("topMenuDropdown");
- const trigger=document.querySelector(".menu-trigger");
-
+ const menu=$("topMenuDropdown"),trigger=document.querySelector(".menu-trigger");
  if(menu)menu.classList.add("hidden");
  if(trigger)trigger.setAttribute("aria-expanded","false");
 }
-
-function menuLogout(){
- closeTopMenu();
- logout();
-}
-
-function menuAgreement(){
- closeTopMenu();
- showPage("agreements");
-}
-
+function menuLogout(){closeTopMenu();logout()}
+function menuAgreement(){closeTopMenu();showPage("agreements")}
 document.addEventListener("click",function(event){
- const actions=document.querySelector(".header-menu");
- if(actions && !actions.contains(event.target)){
-  closeTopMenu();
- }
+ const menu=document.querySelector(".header-menu");
+ if(menu&&!menu.contains(event.target))closeTopMenu();
 });
 
-async function loadData(){
- try{
-  const names=["customers","loans","payments","interestCharges"];
-  const r=await Promise.all(names.map(n=>userCollection(n).get()));
-
-  customers=r[0].docs.map(d=>({id:d.id,...d.data()}));
-  loans=r[1].docs.map(d=>({id:d.id,...d.data()}));
-  payments=r[2].docs.map(d=>({id:d.id,...d.data()}));
-  charges=r[3].docs.map(d=>({id:d.id,...d.data()}));
-
-  refreshApp();
- }catch(e){
-  alert("Data loading error: "+e.message)
- }
-}
+async function logout(){history.replaceState(null,"",location.pathname);await auth.signOut()}
+async function loadData(){try{const names=["customers","loans","payments","interestCharges"];const r=await Promise.all(names.map(n=>userCollection(n).get()));customers=r[0].docs.map(d=>({id:d.id,...d.data()}));loans=r[1].docs.map(d=>({id:d.id,...d.data()}));payments=r[2].docs.map(d=>({id:d.id,...d.data()}));charges=r[3].docs.map(d=>({id:d.id,...d.data()}));refreshApp()}catch(e){alert("Data loading error: "+e.message)}}
 
 function renderDashboard(){
- const total=loans.reduce((s,l)=>s+Number(l.amount||0),0);
- const principal=payments.reduce((s,p)=>s+Number(p.principal||0),0);
- const interest=payments.reduce((s,p)=>s+Number(p.interest||0),0);
- const pending=loans.reduce((s,l)=>s+loanPending(l.id),0);
- const due=loans.reduce((s,l)=>s+loanInterestDue(l.id),0);
-
- $("totalLoan").innerText=money(total);
- $("totalPrincipal").innerText=money(principal);
- $("pendingPrincipal").innerText=money(pending);
- $("interestReceived").innerText=money(interest);
- $("interestDueTotal").innerText=money(due);
- $("customerCount").innerText=customers.length;
-
- const collectionPercent=total>0?(principal/total)*100:0;
- const balancePercent=total>0?(pending/total)*100:0;
-
- setDonut("nlgRing","nlgAmount","nlgPercent",total,total>0?100:0);
- setDonut("nlcRing","nlcAmount","nlcPercent",principal,collectionPercent);
- setDonut("nlcbRing","nlcbAmount","nlcbPercent",pending,balancePercent);
-
- $("recentCustomers").innerHTML=customers.slice(-5).reverse().map(c=>
-  `<tr><td>${safe(c.name)}</td><td>${safe(c.mobile||"")}</td><td>${money(loans.filter(l=>l.customerId===c.id).reduce((s,l)=>s+Number(l.amount||0),0))}</td></tr>`
- ).join("");
+const total=loans.reduce((s,l)=>s+Number(l.amount||0),0),principal=payments.reduce((s,p)=>s+Number(p.principal||0),0),interest=payments.reduce((s,p)=>s+Number(p.interest||0),0),pending=loans.reduce((s,l)=>s+loanPending(l.id),0),due=loans.reduce((s,l)=>s+loanInterestDue(l.id),0);
+$("totalLoan").innerText=money(total);$("totalPrincipal").innerText=money(principal);$("pendingPrincipal").innerText=money(pending);$("interestReceived").innerText=money(interest);$("interestDueTotal").innerText=money(due);$("customerCount").innerText=customers.length;
+const collectionPercent=total>0?(principal/total)*100:0,balancePercent=total>0?(pending/total)*100:0;
+setDonut("nlgRing","nlgAmount","nlgPercent",total,total>0?100:0);
+setDonut("nlcRing","nlcAmount","nlcPercent",principal,collectionPercent);
+setDonut("nlcbRing","nlcbAmount","nlcbPercent",pending,balancePercent);
+$("recentCustomers").innerHTML=customers.slice(-5).reverse().map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.mobile||"")}</td><td>${money(loans.filter(l=>l.customerId===c.id).reduce((s,l)=>s+Number(l.amount||0),0))}</td></tr>`).join("");
 }
-
-function renderCustomers(){
- const q=($("customerSearch").value||"").toLowerCase();
-
- $("customerTable").innerHTML=customers.filter(c=>
-  (c.name||"").toLowerCase().includes(q)||(c.mobile||"").includes(q)
- ).map(c=>{
-  const cl=loans.filter(l=>l.customerId===c.id);
-  const total=cl.reduce((s,l)=>s+Number(l.amount||0),0);
-  const pending=cl.reduce((s,l)=>s+loanPending(l.id),0);
-
-  return `<tr>
-   <td>${safe(c.name)}</td>
-   <td>${safe(c.mobile||"")}</td>
-   <td>${money(total)}</td>
-   <td>${money(pending)}</td>
-   <td class="actions">
-    <button class="small" onclick="editCustomer('${c.id}')">Edit</button>
-    <button class="small danger" onclick="deleteCustomer('${c.id}')">Delete</button>
-   </td>
-  </tr>`
- }).join("")
-}
-
-function renderLoans(){
- const q=($("loanSearch").value||"").toLowerCase();
-
- $("loanTable").innerHTML=loans.filter(l=>
-  customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q)
- ).map(l=>
-  `<tr>
-   <td>${safe(l.loanCode)}</td>
-   <td>${safe(customerName(l.customerId))}</td>
-   <td>${money(l.amount)}</td>
-   <td>${money(loanPaid(l.id))}</td>
-   <td>${money(loanPending(l.id))}</td>
-   <td>${safe(l.dueDate||"-")}</td>
-   <td>${money(l.expectedAmount||0)}</td>
-   <td>${money(loanInterestDue(l.id))}</td>
-   <td class="actions">
-    <button class="small" onclick="editLoan('${l.id}')">Edit</button>
-    <button class="small danger" onclick="deleteLoan('${l.id}')">Delete</button>
-   </td>
-  </tr>`
- ).join("")
-}
-
-function fillSelects(){
- const co=customers.map(c=>
-  `<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.mobile||"")}</option>`
- ).join("");
-
- $("loanCustomer").innerHTML='<option value="">Select Customer</option>'+co;
-
- const lo=loans.map(l=>
-  `<option value="${safe(l.id)}">${safe(l.loanCode)} - ${safe(customerName(l.customerId))} (${money(loanPending(l.id))} pending)</option>`
- ).join("");
-
- $("paymentLoan").innerHTML='<option value="">Select Loan</option>'+lo;
- $("interestLoan").innerHTML='<option value="">Select Loan</option>'+lo;
-}
-
+function renderCustomers(){const q=($("customerSearch").value||"").toLowerCase();$("customerTable").innerHTML=customers.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.mobile||"").includes(q)).map(c=>{const cl=loans.filter(l=>l.customerId===c.id),total=cl.reduce((s,l)=>s+Number(l.amount||0),0),pending=cl.reduce((s,l)=>s+loanPending(l.id),0);const actions=isAdmin()?`<button class="small" onclick="editCustomer('${c.id}')">Edit</button><button class="small danger" onclick="deleteCustomer('${c.id}')">Delete</button>`:`<span class="muted">View Only</span>`;return `<tr><td>${safe(c.name)}</td><td>${safe(c.mobile||"")}</td><td>${money(total)}</td><td>${money(pending)}</td><td class="actions">${actions}</td></tr>`}).join("")}
+function renderLoans(){const q=($("loanSearch").value||"").toLowerCase();$("loanTable").innerHTML=loans.filter(l=>customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q)).map(l=>{const actions=isAdmin()?`<button class="small" onclick="editLoan('${l.id}')">Edit</button><button class="small danger" onclick="deleteLoan('${l.id}')">Delete</button>`:`<span class="muted">View Only</span>`;return `<tr><td>${safe(l.loanCode)}</td><td>${safe(customerName(l.customerId))}</td><td>${money(l.amount)}</td><td>${money(loanPaid(l.id))}</td><td>${money(loanPending(l.id))}</td><td>${safe(l.dueDate||"-")}</td><td>${money(l.expectedAmount||0)}</td><td>${money(loanInterestDue(l.id))}</td><td class="actions">${actions}</td></tr>`}).join("")}
+function fillSelects(){const co=customers.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.mobile||"")}</option>`).join("");$("loanCustomer").innerHTML='<option value="">Select Customer</option>'+co;const lo=loans.map(l=>`<option value="${safe(l.id)}">${safe(l.loanCode)} - ${safe(customerName(l.customerId))} (${money(loanPending(l.id))} pending)</option>`).join("");$("paymentLoan").innerHTML='<option value="">Select Loan</option>'+lo;$("interestLoan").innerHTML='<option value="">Select Loan</option>'+lo}
 async function saveCustomer(){
- const name=$("cName").value.trim();
- const mobile=$("cMobile").value.trim();
- const address=$("cAddress").value.trim();
-
- const bankName=$("cBank").value;
- const accountHolderName=$("cAccountHolder").value.trim();
- const branchName=$("cBranch").value.trim();
- const ifscCode=$("cIfsc").value.trim().toUpperCase();
- const accountNumber=$("cAccountNumber").value.trim();
-
+ if(editingCustomerId&&!requireAdmin())return;
+ const name=$("cName").value.trim(),mobile=$("cMobile").value.trim(),address=$("cAddress").value.trim();
+ const bankName=$("cBank").value,accountHolderName=$("cAccountHolder").value.trim(),branchName=$("cBranch").value.trim(),ifscCode=$("cIfsc").value.trim().toUpperCase(),accountNumber=$("cAccountNumber").value.trim();
  if(!name){alert("Enter customer name.");return}
  if(!mobile){alert("Enter mobile number.");return}
  if(!address){alert("Enter full address.");return}
- if(!bankName||!accountHolderName||!branchName||!ifscCode||!accountNumber){
-  alert("Please fill all bank details.");
-  return
- }
-
- if(normalizedName(name)!==normalizedName(accountHolderName)){
-  validateAccountHolder(true);
-  alert("Please enter valid customer name");
-  $("cAccountHolder").focus();
-  return
- }
-
- if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifscCode)){
-  alert("Please enter a valid 11-character IFSC Code.");
-  $("cIfsc").focus();
-  return
- }
-
- if(!/^\d{6,18}$/.test(accountNumber)){
-  alert("Please enter a valid Account Number (6 to 18 digits).");
-  $("cAccountNumber").focus();
-  return
- }
-
- try{
-  const bankDetails={bankName,accountHolderName,branchName,ifscCode,accountNumber};
-  const data={name,mobile,address,bankDetails,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-
-  if(editingCustomerId){
-   await userCollection("customers").doc(editingCustomerId).update(data);
-   const c=customers.find(x=>x.id===editingCustomerId);
-   Object.assign(c,{name,mobile,address,bankDetails});
-  }else{
-   data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-   const r=await userCollection("customers").add(data);
-   customers.push({id:r.id,name,mobile,address,bankDetails});
-  }
-
-  cancelCustomerEdit();
-  refreshApp();
-  alert("Customer saved successfully.");
- }catch(e){
-  alert(e.message)
- }
+ if(!bankName||!accountHolderName||!branchName||!ifscCode||!accountNumber){alert("Please fill all bank details.");return}
+ if(normalizedName(name)!==normalizedName(accountHolderName)){validateAccountHolder(true);alert("Please enter valid customer name");$("cAccountHolder").focus();return}
+ if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifscCode)){alert("Please enter a valid 11-character IFSC Code.");$("cIfsc").focus();return}
+ if(!/^\d{6,18}$/.test(accountNumber)){alert("Please enter a valid Account Number (6 to 18 digits).");$("cAccountNumber").focus();return}
+ try{const bankDetails={bankName,accountHolderName,branchName,ifscCode,accountNumber};const data={name,mobile,address,bankDetails,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(editingCustomerId){await userCollection("customers").doc(editingCustomerId).update(data);const c=customers.find(x=>x.id===editingCustomerId);Object.assign(c,{name,mobile,address,bankDetails})}
+ else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("customers").add(data);customers.push({id:r.id,name,mobile,address,bankDetails})}
+ cancelCustomerEdit();refreshApp();alert("Customer saved successfully.")
+ }catch(e){alert(e.message)}
 }
+function editCustomer(id){if(!requireAdmin())return;const c=customers.find(x=>x.id===id);if(!c)return;const b=c.bankDetails||{};editingCustomerId=id;$("cName").value=c.name||"";$("cMobile").value=c.mobile||"";$("cAddress").value=c.address||"";$("cBank").value=b.bankName||"";$("cAccountHolder").value=b.accountHolderName||"";$("cBranch").value=b.branchName||"";$("cIfsc").value=b.ifscCode||"";$("cAccountNumber").value=b.accountNumber||"";validateAccountHolder(false);$("customerFormTitle").innerText="Edit Customer";$("customerSaveBtn").innerText="UPDATE CUSTOMER";$("customerCancelBtn").classList.remove("hidden");showPage("customers");window.scrollTo(0,0)}
+function cancelCustomerEdit(){editingCustomerId=null;$("cName").value=$("cMobile").value=$("cAddress").value=$("cAccountHolder").value=$("cBranch").value=$("cIfsc").value=$("cAccountNumber").value="";$("cBank").value="";$("accountHolderError").style.display="none";$("customerFormTitle").innerText="Add New Customer";$("customerSaveBtn").innerText="SAVE CUSTOMER";$("customerCancelBtn").classList.add("hidden")}
+async function deleteCustomer(id){if(!requireAdmin())return;if(loans.some(l=>l.customerId===id)){alert("This customer has loan records. Delete or settle the loans first.");return}if(!confirm("Delete this customer permanently?"))return;try{await userCollection("customers").doc(id).delete();customers=customers.filter(c=>c.id!==id);refreshApp()}catch(e){alert(e.message)}}
 
-function editCustomer(id){
- const c=customers.find(x=>x.id===id);
- if(!c)return;
- const b=c.bankDetails||{};
-
- editingCustomerId=id;
- $("cName").value=c.name||"";
- $("cMobile").value=c.mobile||"";
- $("cAddress").value=c.address||"";
- $("cBank").value=b.bankName||"";
- $("cAccountHolder").value=b.accountHolderName||"";
- $("cBranch").value=b.branchName||"";
- $("cIfsc").value=b.ifscCode||"";
- $("cAccountNumber").value=b.accountNumber||"";
-
- validateAccountHolder(false);
- $("customerFormTitle").innerText="Edit Customer";
- $("customerSaveBtn").innerText="UPDATE CUSTOMER";
- $("customerCancelBtn").classList.remove("hidden");
-
- showPage("customers");
- window.scrollTo(0,0);
-}
-
-function cancelCustomerEdit(){
- editingCustomerId=null;
-
- $("cName").value=$("cMobile").value=$("cAddress").value=$("cAccountHolder").value=$("cBranch").value=$("cIfsc").value=$("cAccountNumber").value="";
- $("cBank").value="";
- $("accountHolderError").style.display="none";
- $("customerFormTitle").innerText="Add New Customer";
- $("customerSaveBtn").innerText="SAVE CUSTOMER";
- $("customerCancelBtn").classList.add("hidden");
-}
-
-async function deleteCustomer(id){
- if(loans.some(l=>l.customerId===id)){
-  alert("This customer has loan records. Delete or settle the loans first.");
-  return
+async function saveLoan(){if($("editLoanId").value&&!requireAdmin())return;const id=$("editLoanId").value,customerId=$("loanCustomer").value,amount=Number($("loanAmount").value),rate=Number($("loanRate").value),period=$("loanPeriod").value,date=$("loanDate").value,dueDate=$("loanDueDate").value,expectedAmount=Number($("loanExpected").value||0),note=$("loanNote").value.trim();if(!customerId||amount<=0||!date||rate<0){alert("Enter valid loan details.");return}try{const data={customerId,amount,rate,period,date,dueDate,expectedAmount,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(id){const old=loans.find(l=>l.id===id);if(amount<loanPaid(id)){alert("Loan amount cannot be less than principal already received.");return}await userCollection("loans").doc(id).update(data);Object.assign(old,data)}else{data.loanCode="LN"+Date.now().toString().slice(-8);data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("loans").add(data);loans.push({id:r.id,...data})}cancelLoanEdit();refreshApp();alert("Loan saved successfully.")}catch(e){alert(e.message)}}
+function editLoan(id){if(!requireAdmin())return;const l=loans.find(x=>x.id===id);if(!l)return;$("editLoanId").value=id;$("loanCustomer").value=l.customerId;$("loanAmount").value=l.amount;$("loanRate").value=l.rate;$("loanPeriod").value=l.period;$("loanDate").value=l.date;$("loanDueDate").value=l.dueDate||"";$("loanExpected").value=l.expectedAmount||"";$("loanNote").value=l.note||"";$("loanFormTitle").innerText="Edit Loan";$("loanCancelBtn").classList.remove("hidden");showPage("newLoan");window.scrollTo(0,0)}
+function cancelLoanEdit(){$("editLoanId").value="";$("loanAmount").value=$("loanRate").value=$("loanDueDate").value=$("loanExpected").value=$("loanNote").value="";$("loanDate").value=today();$("loanFormTitle").innerText="Give New Loan";$("loanCancelBtn").classList.add("hidden")}
+async function deleteLoan(id){if(!requireAdmin())return;if(payments.some(p=>p.loanId===id)||charges.some(c=>c.loanId===id)){alert("This loan has payment or interest records. Delete those records first.");return}if(!confirm("Delete this loan permanently?"))return;try{await userCollection("loans").doc(id).delete();loans=loans.filter(l=>l.id!==id);refreshApp()}catch(e){alert(e.message)}}
+function showLoanBalance(){const id=$("paymentLoan").value;if(!id){$("loanBalanceInfo").innerText="Select a loan";return}$("loanBalanceInfo").innerText="Principal Pending: "+money(loanPending(id))+" | Interest Due: "+money(loanInterestDue(id))}
+async function receivePayment(){if(editingPaymentId&&!requireAdmin())return;const loanId=$("paymentLoan").value,principal=Number($("principalPay").value||0),interest=Number($("interestPay").value||0),date=$("paymentDate").value,note=$("paymentNote").value.trim();if(!loanId||!date||principal<0||interest<0||principal+interest<=0){alert("Enter valid payment details.");return}const excluding=editingPaymentId;
+if(principal>Math.max(0,loanTotal(loanId)-loanPaid(loanId,excluding))){alert("Principal payment is greater than pending principal.");return}
+if(interest>loanInterestDue(loanId,excluding)){alert("Interest payment is greater than recorded interest due.");return}
+try{
+ let paymentId,receiptNo;
+ const data={loanId,principal,interest,date,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(editingPaymentId){
+   const old=payments.find(p=>p.id===editingPaymentId);receiptNo=old.receiptNo;paymentId=editingPaymentId;
+   await userCollection("payments").doc(paymentId).update(data);Object.assign(old,data);
+ }else{
+   receiptNo="DD-"+Date.now();data.receiptNo=receiptNo;data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+   const ref=await userCollection("payments").add(data);paymentId=ref.id;payments.push({id:ref.id,...data});
  }
-
- if(!confirm("Delete this customer permanently?"))return;
-
- try{
-  await userCollection("customers").doc(id).delete();
-  customers=customers.filter(c=>c.id!==id);
-  refreshApp();
- }catch(e){
-  alert(e.message)
- }
-}
-
-async function saveLoan(){
- const id=$("editLoanId").value;
- const customerId=$("loanCustomer").value;
- const amount=Number($("loanAmount").value);
- const rate=Number($("loanRate").value);
- const period=$("loanPeriod").value;
- const date=$("loanDate").value;
- const dueDate=$("loanDueDate").value;
- const expectedAmount=Number($("loanExpected").value||0);
- const note=$("loanNote").value.trim();
-
- if(!customerId||amount<=0||!date||rate<0){
-  alert("Enter valid loan details.");
-  return
- }
-
- try{
-  const data={customerId,amount,rate,period,date,dueDate,expectedAmount,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-
-  if(id){
-   const old=loans.find(l=>l.id===id);
-   if(amount<loanPaid(id)){
-    alert("Loan amount cannot be less than principal already received.");
-    return
-   }
-   await userCollection("loans").doc(id).update(data);
-   Object.assign(old,data);
-  }else{
-   data.loanCode="LN"+Date.now().toString().slice(-8);
-   data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-   const r=await userCollection("loans").add(data);
-   loans.push({id:r.id,...data});
-  }
-
-  cancelLoanEdit();
-  refreshApp();
-  alert("Loan saved successfully.");
- }catch(e){
-  alert(e.message)
- }
-}
-
-function editLoan(id){
- const l=loans.find(x=>x.id===id);
- if(!l)return;
-
- $("editLoanId").value=id;
- $("loanCustomer").value=l.customerId;
- $("loanAmount").value=l.amount;
- $("loanRate").value=l.rate;
- $("loanPeriod").value=l.period;
- $("loanDate").value=l.date;
- $("loanDueDate").value=l.dueDate||"";
- $("loanExpected").value=l.expectedAmount||"";
- $("loanNote").value=l.note||"";
-
- $("loanFormTitle").innerText="Edit Loan";
- $("loanCancelBtn").classList.remove("hidden");
-
- showPage("newLoan");
- window.scrollTo(0,0);
-}
-
-function cancelLoanEdit(){
- $("editLoanId").value="";
- $("loanAmount").value=$("loanRate").value=$("loanDueDate").value=$("loanExpected").value=$("loanNote").value="";
- $("loanDate").value=today();
- $("loanFormTitle").innerText="Give New Loan";
- $("loanCancelBtn").classList.add("hidden");
-}
-
-async function deleteLoan(id){
- if(payments.some(p=>p.loanId===id)||charges.some(c=>c.loanId===id)){
-  alert("This loan has payment or interest records. Delete those records first.");
-  return
- }
-
- if(!confirm("Delete this loan permanently?"))return;
-
- try{
-  await userCollection("loans").doc(id).delete();
-  loans=loans.filter(l=>l.id!==id);
-  refreshApp();
- }catch(e){
-  alert(e.message)
- }
-}
-
-function showLoanBalance(){
- const id=$("paymentLoan").value;
- if(!id){
-  $("loanBalanceInfo").innerText="Select a loan";
-  return
- }
-
- $("loanBalanceInfo").innerText="Principal Pending: "+money(loanPending(id))+" | Interest Due: "+money(loanInterestDue(id));
-}
-
-async function receivePayment(){
- const loanId=$("paymentLoan").value;
- const principal=Number($("principalPay").value||0);
- const interest=Number($("interestPay").value||0);
- const date=$("paymentDate").value;
- const note=$("paymentNote").value.trim();
-
- if(!loanId||!date||principal<0||interest<0||principal+interest<=0){
-  alert("Enter valid payment details.");
-  return
- }
-
- const excluding=editingPaymentId;
-
- if(principal>Math.max(0,loanTotal(loanId)-loanPaid(loanId,excluding))){
-  alert("Principal payment is greater than pending principal.");
-  return
- }
-
- if(interest>loanInterestDue(loanId,excluding)){
-  alert("Interest payment is greater than recorded interest due.");
-  return
- }
-
- try{
-  let paymentId,receiptNo;
-  const data={loanId,principal,interest,date,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-
-  if(editingPaymentId){
-   const old=payments.find(p=>p.id===editingPaymentId);
-   receiptNo=old.receiptNo;
-   paymentId=editingPaymentId;
-   await userCollection("payments").doc(paymentId).update(data);
-   Object.assign(old,data);
-  }else{
-   receiptNo="DD-"+Date.now();
-   data.receiptNo=receiptNo;
-   data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-   const ref=await userCollection("payments").add(data);
-   paymentId=ref.id;
-   payments.push({id:ref.id,...data});
-  }
-
-  cancelPaymentEdit();
-  refreshApp();
-  showLoanBalance();
-  alert("Payment saved. Receipt "+receiptNo+" is available.");
-  printReceipt(paymentId);
-
- }catch(e){
-  alert(e.message)
- }
-}
-
-function editPayment(id){
- const p=payments.find(x=>x.id===id);
- if(!p)return;
-
- editingPaymentId=id;
- $("paymentLoan").value=p.loanId;
- $("principalPay").value=p.principal||0;
- $("interestPay").value=p.interest||0;
- $("paymentDate").value=p.date||today();
- $("paymentNote").value=p.note||"";
-
+ cancelPaymentEdit();refreshApp();showLoanBalance();alert("Payment saved. Receipt "+receiptNo+" is available.");printReceipt(paymentId)
+ }catch(e){alert(e.message)}}
+function editPayment(id){if(!requireAdmin())return;
+ const p=payments.find(x=>x.id===id);if(!p)return;editingPaymentId=id;
+ $("paymentLoan").value=p.loanId;$("principalPay").value=p.principal||0;$("interestPay").value=p.interest||0;
+ $("paymentDate").value=p.date||today();$("paymentNote").value=p.note||"";
  $("paymentSaveBtn").innerText="UPDATE PAYMENT & GENERATE RECEIPT";
- $("paymentCancelBtn").classList.remove("hidden");
-
- showLoanBalance();
- showPage("payment");
- window.scrollTo(0,0);
+ $("paymentCancelBtn").classList.remove("hidden");showLoanBalance();showPage("payment");window.scrollTo(0,0);
 }
-
 function cancelPaymentEdit(){
- editingPaymentId=null;
- $("principalPay").value="0";
- $("interestPay").value="0";
- $("paymentDate").value=today();
- $("paymentNote").value="";
- $("paymentSaveBtn").innerText="SAVE PAYMENT & GENERATE RECEIPT";
- $("paymentCancelBtn").classList.add("hidden");
+ editingPaymentId=null;$("principalPay").value="0";$("interestPay").value="0";$("paymentDate").value=today();$("paymentNote").value="";
+ $("paymentSaveBtn").innerText="SAVE PAYMENT & GENERATE RECEIPT";$("paymentCancelBtn").classList.add("hidden");
 }
-
-function receiptHTML(p){
- const l=loans.find(x=>x.id===p.loanId)||{};
- const c=customers.find(x=>x.id===l.customerId)||{};
-
- const prior=payments.filter(x=>x.loanId===p.loanId&&x.id!==p.id)
- .filter(x=>(x.date||"")<(p.date||"")||((x.date||"")===(p.date||"")&&String(x.receiptNo||"")<String(p.receiptNo||"")))
- .reduce((s,x)=>s+Number(x.principal||0),0);
-
- const previous=Math.max(0,Number(l.amount||0)-prior);
- const remaining=Math.max(0,previous-Number(p.principal||0));
-
- return `<div class="receipt">
- <h2>DD FINANCE</h2>
- <h3>PAYMENT RECEIPT</h3>
- <p><b>Receipt No:</b> ${safe(p.receiptNo||"")}</p>
- <p><b>Payment Date:</b> ${safe(p.date||"")}</p>
- <hr>
- <p><b>Customer Name:</b> ${safe(c.name||"")}</p>
- <p><b>Mobile:</b> ${safe(c.mobile||"")}</p>
- <p><b>Address:</b> ${safe(c.address||"")}</p>
- <p><b>Loan ID:</b> ${safe(l.loanCode||"")}</p>
- <table>
- <tr><th>Description</th><th>Amount</th></tr>
- <tr><td>Previous Principal Balance</td><td>${money(previous)}</td></tr>
- <tr><td>Principal Received</td><td>${money(p.principal)}</td></tr>
- <tr><td>Interest Received</td><td>${money(p.interest)}</td></tr>
- <tr><th>Total Received</th><th>${money(Number(p.principal||0)+Number(p.interest||0))}</th></tr>
- <tr><td>Remaining Principal Balance</td><td>${money(remaining)}</td></tr>
- </table>
- <p><b>Remarks:</b> ${safe(p.note||"-")}</p>
- <div class="sign"><span>Customer Signature</span><span>Authorized Signature</span></div>
- <p style="text-align:center;margin-top:25px">Thank you.</p>
- </div>`
-}
-
-function printReceipt(id){
- const p=payments.find(x=>x.id===id);
- if(!p)return;
-
- const w=window.open("","_blank");
- if(!w){
-  alert("Please allow pop-ups to print the receipt.");
-  return
- }
-
- w.document.write(`<!doctype html><html><head><title>Receipt ${safe(p.receiptNo)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
- <style>
- body{font-family:Arial;padding:20px;color:#172033}
- .receipt{max-width:720px;margin:auto;border:1px solid #aaa;padding:22px}
- .receipt h2,.receipt h3{text-align:center}
- table{width:100%;border-collapse:collapse;margin-top:20px}
- td,th{border:1px solid #aaa;padding:10px;text-align:left}
- .sign{display:flex;justify-content:space-between;margin-top:70px}
- @media print{button{display:none}}
- </style></head><body>${receiptHTML(p)}
- <script>window.onload=()=>window.print()<\/script>
- </body></html>`);
-
- w.document.close();
-}
-
-async function deletePayment(id){
- if(!confirm("Delete this payment and its receipt record permanently?"))return;
-
- try{
-  await userCollection("payments").doc(id).delete();
-  payments=payments.filter(p=>p.id!==id);
-  refreshApp();
- }catch(e){
-  alert(e.message)
- }
-}
-
-async function addInterest(){
- const loanId=$("interestLoan").value;
- const amount=Number($("interestAmount").value);
- const date=$("interestDate").value;
- const note=$("interestNote").value.trim();
-
- if(!loanId||amount<=0||!date){
-  alert("Enter valid interest details.");
-  return
- }
-
- try{
-  const data={loanId,amount,date,note,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-  const r=await userCollection("interestCharges").add(data);
-  charges.push({id:r.id,...data});
-
-  $("interestAmount").value="";
-  $("interestNote").value="";
-  refreshApp();
-  alert("Interest due saved successfully.");
-
- }catch(e){
-  alert(e.message)
- }
-}
-
-async function deleteInterest(id){
- if(!confirm("Delete this interest due record?"))return;
-
- try{
-  await userCollection("interestCharges").doc(id).delete();
-  charges=charges.filter(c=>c.id!==id);
-  refreshApp();
- }catch(e){
-  alert(e.message)
- }
-}
-
-function renderInterest(){
- $("interestTable").innerHTML=charges.map(c=>{
-  const paid=payments.filter(p=>p.loanId===c.loanId).reduce((s,p)=>s+Number(p.interest||0),0);
-
-  return `<tr>
-   <td>${safe(customerName((loans.find(l=>l.id===c.loanId)||{}).customerId))}
-   <br><span class="muted">${safe((loans.find(l=>l.id===c.loanId)||{}).loanCode||"")}</span></td>
-   <td>${safe(c.date||"")}</td>
-   <td>${money(c.amount)}</td>
-   <td>${money(Math.max(0,Number(c.amount||0)-Math.min(Number(c.amount||0),paid)))}</td>
-   <td><button class="small danger" onclick="deleteInterest('${c.id}')">Delete</button></td>
-  </tr>`
- }).join("");
-}
-
+function receiptHTML(p){const l=loans.find(x=>x.id===p.loanId)||{},c=customers.find(x=>x.id===l.customerId)||{};const prior=payments.filter(x=>x.loanId===p.loanId&&x.id!==p.id).filter(x=>(x.date||"")<(p.date||"")||((x.date||"")===(p.date||"")&&String(x.receiptNo||"")<String(p.receiptNo||""))).reduce((s,x)=>s+Number(x.principal||0),0);const previous=Math.max(0,Number(l.amount||0)-prior);const remaining=Math.max(0,previous-Number(p.principal||0));return `<div class="receipt"><h2>DD FINANCE</h2><h3>PAYMENT RECEIPT</h3><p><b>Receipt No:</b> ${safe(p.receiptNo||"")}</p><p><b>Payment Date:</b> ${safe(p.date||"")}</p><hr><p><b>Customer Name:</b> ${safe(c.name||"")}</p><p><b>Mobile:</b> ${safe(c.mobile||"")}</p><p><b>Address:</b> ${safe(c.address||"")}</p><p><b>Loan ID:</b> ${safe(l.loanCode||"")}</p><table><tr><th>Description</th><th>Amount</th></tr><tr><td>Previous Principal Balance</td><td>${money(previous)}</td></tr><tr><td>Principal Received</td><td>${money(p.principal)}</td></tr><tr><td>Interest Received</td><td>${money(p.interest)}</td></tr><tr><th>Total Received</th><th>${money(Number(p.principal||0)+Number(p.interest||0))}</th></tr><tr><td>Remaining Principal Balance</td><td>${money(remaining)}</td></tr></table><p><b>Remarks:</b> ${safe(p.note||"-")}</p><div class="sign"><span>Customer Signature</span><span>Authorized Signature</span></div><p style="text-align:center;margin-top:25px">Thank you.</p></div>`}
+function printReceipt(id){const p=payments.find(x=>x.id===id);if(!p)return;const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print the receipt.");return}w.document.write(`<!doctype html><html><head><title>Receipt ${safe(p.receiptNo)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;padding:20px;color:#172033}.receipt{max-width:720px;margin:auto;border:1px solid #aaa;padding:22px}.receipt h2,.receipt h3{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #aaa;padding:10px;text-align:left}.sign{display:flex;justify-content:space-between;margin-top:70px}@media print{button{display:none}}</style></head><body>${receiptHTML(p)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+async function deletePayment(id){if(!requireAdmin())return;if(!confirm("Delete this payment and its receipt record permanently?"))return;try{await userCollection("payments").doc(id).delete();payments=payments.filter(p=>p.id!==id);refreshApp()}catch(e){alert(e.message)}}
+async function addInterest(){const loanId=$("interestLoan").value,amount=Number($("interestAmount").value),date=$("interestDate").value,note=$("interestNote").value.trim();if(!loanId||amount<=0||!date){alert("Enter valid interest details.");return}try{const data={loanId,amount,date,note,createdAt:firebase.firestore.FieldValue.serverTimestamp()};const r=await userCollection("interestCharges").add(data);charges.push({id:r.id,...data});$("interestAmount").value="";$("interestNote").value="";refreshApp();alert("Interest due saved successfully.")}catch(e){alert(e.message)}}
+async function deleteInterest(id){if(!requireAdmin())return;if(!confirm("Delete this interest due record?"))return;try{await userCollection("interestCharges").doc(id).delete();charges=charges.filter(c=>c.id!==id);refreshApp()}catch(e){alert(e.message)}}
+function renderInterest(){$("interestTable").innerHTML=charges.map(c=>{const paid=payments.filter(p=>p.loanId===c.loanId).reduce((s,p)=>s+Number(p.interest||0),0);return `<tr><td>${safe(customerName((loans.find(l=>l.id===c.loanId)||{}).customerId))}<br><span class="muted">${safe((loans.find(l=>l.id===c.loanId)||{}).loanCode||"")}</span></td><td>${safe(c.date||"")}</td><td>${money(c.amount)}</td><td>${money(Math.max(0,Number(c.amount||0)-Math.min(Number(c.amount||0),paid)))}</td><td>${isAdmin()?`<button class="small danger" onclick="deleteInterest('${c.id}')">Delete</button>`:`<span class="muted">View Only</span>`}</td></tr>`}).join("")}
 let activeAgreementLoanId=null;
+const logo="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgOTAwIDE3MCI+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSIxNzAiIHJ4PSIxOCIgZmlsbD0iIzEwMmY1OCIvPjxwYXRoIGQ9Ik0zNSAxMzAgTDM1IDQwIEw5MCA0MCBRMTUwIDQwIDE1MCA4NSBRMTUwIDEzMCA5MCAxMzAgWiIgZmlsbD0iI2U4YjgzZSIvPjxwYXRoIGQ9Ik02MCAxMTAgTDYwIDYwIEw5MSA2MCBRMTE5IDYwIDExOSA4NSBRMTE5IDExMCA5MSAxMTAgWiIgZmlsbD0iIzEwMmY1OCIvPjx0ZXh0IHg9IjE4MCIgeT0iOTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjY2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZmZmZiI+REQgRklOQU5DRTwvdGV4dD48dGV4dCB4PSIxODUiIHk9IjEzMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZmlsbD0iI2U4YjgzZSI+WW91ciBHcm93dGgsIE91ciBTdXBwb3J0PC90ZXh0Pjwvc3ZnPg==";
+function formatAgreementDate(value){if(!value)return "-";const d=new Date(value+"T00:00:00");return isNaN(d)?safe(value):d.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"})}
+function agreementAmounts(l){const principal=Number(l.amount||0);const interestFromExpected=Number(l.expectedAmount||0)>principal?Number(l.expectedAmount)-principal:null;const interest=interestFromExpected!==null?interestFromExpected:loanInterestTotal(l.id);const total=Number(l.expectedAmount||0)>0?Number(l.expectedAmount):principal+interest;return {principal,interest,total};}
+function renderAgreements(){const host=$("agreementList");if(!host)return;const q=($("agreementSearch")?.value||"").toLowerCase();const rows=loans.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).filter(l=>customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q));if(!rows.length){host.innerHTML='<p class="muted">No loan agreement records found.</p>';return;}host.innerHTML=rows.map(l=>{const c=customers.find(x=>x.id===l.customerId)||{};return `<div class="card" style="border:1px solid #dbe4ef;margin:8px 0;box-shadow:none"><button class="small" onclick="openAgreement('${l.id}')">${safe(c.name||"Unknown Customer")}</button><div class="muted">Loan ID: ${safe(l.loanCode||"-")} | Loan Amount: ${money(l.amount)} | Date: ${safe(l.date||"-")}</div></div>`}).join("")}
+function agreementDocumentHTML(id){const l=loans.find(x=>x.id===id);if(!l)return "";const c=customers.find(x=>x.id===l.customerId)||{};const b=c.bankDetails||{};const a=agreementAmounts(l);const interestLabel=(l.rate??0)+"% per "+String(l.period||"Monthly").toLowerCase();const due= l.dueDate?formatAgreementDate(l.dueDate):"Not specified";const expected=Number(l.expectedAmount||0)>0?money(l.expectedAmount):"Not entered";const agreementDate=formatAgreementDate(l.date||today());const accountNo=b.accountNumber||"Not provided";return `<div class="agreement-paper" id="agreementPaper"><img class="agreement-logo" src="${logo}" alt="DD FINANCE Logo"><h2>LOAN AGREEMENT</h2><h3>LOAN CONTRACT &amp; REPAYMENT TERMS</h3><p><b>Agreement No.:</b> ${safe(l.loanCode||l.id)} <span style="float:right"><b>Agreement Date:</b> ${agreementDate}</span></p><p>This Loan Agreement is made between the lender and the borrower identified below, subject to the terms written in this document and applicable law.</p><div class="ag-grid"><div><div class="ag-band">FIRST PARTY (LENDER)</div><b>DD FINANCE</b><br>Private lender / proprietor details to be completed by lender<br>Address: ______________________________</div><div><div class="ag-band">SECOND PARTY (BORROWER)</div><b>Name:</b> ${safe(c.name||"-")}<br><b>Mobile:</b> ${safe(c.mobile||"-")}<br><b>Address:</b> ${safe(c.address||"-")}</div></div><div class="ag-band">BORROWER BANK ACCOUNT DETAILS</div><table><tr><td><b>Bank Name</b></td><td>${safe(b.bankName||"Not provided")}</td><td><b>Branch</b></td><td>${safe(b.branchName||"Not provided")}</td></tr><tr><td><b>Account Holder</b></td><td>${safe(b.accountHolderName||"Not provided")}</td><td><b>IFSC</b></td><td>${safe(b.ifscCode||"Not provided")}</td></tr><tr><td><b>Account Number</b></td><td colspan="3">${safe(accountNo)}</td></tr></table><div class="ag-band">1. LOAN DETAILS</div><table><tr><th>Particulars</th><th>Details</th></tr><tr><td>Loan Amount / Principal</td><td>${money(a.principal)}</td></tr><tr><td>Interest Rate</td><td>${safe(interestLabel)}</td></tr><tr><td>Interest Amount</td><td>${money(a.interest)}</td></tr><tr><td>Loan Date</td><td>${agreementDate}</td></tr><tr><td>Next Due Date</td><td>${due}</td></tr><tr><td>Expected Repayment Amount (as entered)</td><td>${expected}</td></tr><tr><th>Total Repayment Amount (calculated)</th><th>${money(a.total)}</th></tr></table><div class="ag-band">2. REPAYMENT TERMS</div><p>The borrower agrees to repay the loan and applicable interest as recorded above, according to the repayment arrangement mutually agreed by both parties. The next due date and expected repayment amount shown here are based on the loan record entered in DD FINANCE. Any instalment schedule must be separately written and acknowledged by both parties.</p><div class="ag-band">3. BORROWER'S RESPONSIBILITY</div><p>The borrower confirms that the personal and bank details stated in this agreement are correct and agrees to repay the amount in accordance with the agreed terms. Any change to the repayment terms must be recorded in writing and accepted by both parties.</p><div class="ag-band">4. DECLARATION</div><p>I, <b>${safe(c.name||"the borrower")}</b>, confirm that I have read and understood this agreement and voluntarily accept the loan details and repayment terms stated above. I acknowledge receipt of a copy of this agreement.</p>${l.note?`<p><b>Remarks:</b> ${safe(l.note)}</p>`:""}<div class="ag-sign"><div>Borrower's Signature<br><b>${safe(c.name||"Borrower")}</b><br>Date: ______________</div><div>For DD FINANCE<br><b>Authorized Signature</b><br>Date: ______________</div></div><p style="text-align:center;margin-top:28px;font-size:11px;color:#64748b">This document is a record of the loan terms entered in DD FINANCE. It does not replace any licence, registration, stamp duty, or other legal requirement that may apply.</p><div style="text-align:center;border-top:3px solid #123d70;padding-top:10px;color:#123d70;font-weight:bold">DD FINANCE | Together Towards a Better Tomorrow</div></div>`}
+function openAgreement(id){activeAgreementLoanId=id;$("agreementPreview").innerHTML=agreementDocumentHTML(id);$("agreementDetailCard").classList.remove("hidden");$("agreementList").parentElement.classList.add("hidden");window.scrollTo(0,0)}
+function backToAgreementList(){activeAgreementLoanId=null;$("agreementDetailCard").classList.add("hidden");$("agreementList").parentElement.classList.remove("hidden")}
+function printAgreement(id){const html=agreementDocumentHTML(id);if(!html)return;const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print the agreement.");return;}w.document.write(`<!doctype html><html><head><title>DD FINANCE Loan Agreement</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;color:#172033;padding:15px}.agreement-paper{max-width:850px;margin:auto;padding:22px;background:#fff}.agreement-logo{width:100%;max-height:145px;object-fit:contain}.agreement-paper h2,.agreement-paper h3{text-align:center;color:#123d70}.ag-band{background:#123d70;color:#fff;padding:8px;margin:15px 0 8px;font-weight:bold}.ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.agreement-paper table{width:100%;border-collapse:collapse}.agreement-paper td,.agreement-paper th{border:1px solid #9eafc4;padding:8px;text-align:left}.ag-sign{display:flex;justify-content:space-between;gap:25px;margin-top:65px}.ag-sign>div{width:48%;border-top:1px solid #333;text-align:center;padding-top:8px}@media print{body{padding:0}.agreement-paper{border:0}}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+async function downloadAgreementPDF(id){const el=$("agreementPaper");if(!el||id!==activeAgreementLoanId){openAgreement(id);}const paper=$("agreementPaper");if(!paper)return;if(typeof html2pdf==="undefined"){alert("PDF library could not load. Please use Print and choose Save as PDF.");return;}const l=loans.find(x=>x.id===id)||{};const name=(customers.find(x=>x.id===l.customerId)||{}).name||"Customer";try{await html2pdf().set({margin:8,filename:`DD_FINANCE_Agreement_${String(name).replace(/[^a-z0-9]+/gi,"_")}_${l.loanCode||"Loan"}.pdf`,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from(paper).save();}catch(e){alert("PDF download failed. Please use Print and choose Save as PDF. "+e.message)}}
 
-function formatAgreementDate(value){
- if(!value)return "-";
- const d=new Date(value+"T00:00:00");
- return isNaN(d)?safe(value):d.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
-}
-
-function agreementAmounts(l){
- const principal=Number(l.amount||0);
- const interestFromExpected=Number(l.expectedAmount||0)>principal?Number(l.expectedAmount)-principal:null;
- const interest=interestFromExpected!==null?interestFromExpected:loanInterestTotal(l.id);
- const total=Number(l.expectedAmount||0)>0?Number(l.expectedAmount):principal+interest;
- return {principal,interest,total};
-}
-
-function renderAgreements(){
- const host=$("agreementList");
- if(!host)return;
-
- const q=($("agreementSearch")?.value||"").toLowerCase();
-
- const rows=loans.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""))
- .filter(l=>customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q));
-
- if(!rows.length){
-  host.innerHTML='<p class="muted">No loan agreement records found.</p>';
-  return
- }
-
- host.innerHTML=rows.map(l=>{
-  const c=customers.find(x=>x.id===l.customerId)||{};
-
-  return `<div class="card" style="border:1px solid #dbe4ef;margin:8px 0;box-shadow:none">
-   <button class="small" onclick="openAgreement('${l.id}')">${safe(c.name||"Unknown Customer")}</button>
-   <div class="muted">Loan ID: ${safe(l.loanCode||"-")} | Loan Amount: ${money(l.amount)} | Date: ${safe(l.date||"-")}</div>
-  </div>`
- }).join("");
-}
-
-function agreementDocumentHTML(id){
- const l=loans.find(x=>x.id===id);
- if(!l)return "";
-
- const c=customers.find(x=>x.id===l.customerId)||{};
- const b=c.bankDetails||{};
- const a=agreementAmounts(l);
- const interestLabel=(l.rate??0)+"% per "+String(l.period||"Monthly").toLowerCase();
- const due=l.dueDate?formatAgreementDate(l.dueDate):"Not specified";
- const expected=Number(l.expectedAmount||0)>0?money(l.expectedAmount):"Not entered";
- const agreementDate=formatAgreementDate(l.date||today());
- const accountNo=b.accountNumber||"Not provided";
-
- return `<div class="agreement-paper" id="agreementPaper">
- <img class="agreement-logo" src="${logo}" alt="DD FINANCE Logo">
- <h2>LOAN AGREEMENT</h2>
- <h3>LOAN CONTRACT &amp; REPAYMENT TERMS</h3>
-
- <p><b>Agreement No.:</b> ${safe(l.loanCode||l.id)}
- <span style="float:right"><b>Agreement Date:</b> ${agreementDate}</span></p>
-
- <p>This Loan Agreement is made between the lender and the borrower identified below, subject to the terms written in this document and applicable law.</p>
-
- <div class="ag-grid">
- <div>
-  <div class="ag-band">FIRST PARTY (LENDER)</div>
-  <b>DD FINANCE</b><br>
-  Private lender / proprietor details to be completed by lender<br>
-  Address: ______________________________
- </div>
- <div>
-  <div class="ag-band">SECOND PARTY (BORROWER)</div>
-  <b>Name:</b> ${safe(c.name||"-")}<br>
-  <b>Mobile:</b> ${safe(c.mobile||"-")}<br>
-  <b>Address:</b> ${safe(c.address||"-")}
- </div>
- </div>
-
- <div class="ag-band">BORROWER BANK ACCOUNT DETAILS</div>
- <table>
- <tr><td><b>Bank Name</b></td><td>${safe(b.bankName||"Not provided")}</td><td><b>Branch</b></td><td>${safe(b.branchName||"Not provided")}</td></tr>
- <tr><td><b>Account Holder</b></td><td>${safe(b.accountHolderName||"Not provided")}</td><td><b>IFSC</b></td><td>${safe(b.ifscCode||"Not provided")}</td></tr>
- <tr><td><b>Account Number</b></td><td colspan="3">${safe(accountNo)}</td></tr>
- </table>
-
- <div class="ag-band">1. LOAN DETAILS</div>
- <table>
- <tr><th>Particulars</th><th>Details</th></tr>
- <tr><td>Loan Amount / Principal</td><td>${money(a.principal)}</td></tr>
- <tr><td>Interest Rate</td><td>${safe(interestLabel)}</td></tr>
- <tr><td>Interest Amount</td><td>${money(a.interest)}</td></tr>
- <tr><td>Loan Date</td><td>${agreementDate}</td></tr>
- <tr><td>Next Due Date</td><td>${due}</td></tr>
- <tr><td>Expected Repayment Amount (as entered)</td><td>${expected}</td></tr>
- <tr><th>Total Repayment Amount (calculated)</th><th>${money(a.total)}</th></tr>
- </table>
-
- <div class="ag-band">2. REPAYMENT TERMS</div>
- <p>The borrower agrees to repay the loan and applicable interest as recorded above, according to the repayment arrangement mutually agreed by both parties. The next due date and expected repayment amount shown here are based on the loan record entered in DD FINANCE. Any instalment schedule must be separately written and acknowledged by both parties.</p>
-
- <div class="ag-band">3. BORROWER'S RESPONSIBILITY</div>
- <p>The borrower confirms that the personal and bank details stated in this agreement are correct and agrees to repay the amount in accordance with the agreed terms. Any change to the repayment terms must be recorded in writing and accepted by both parties.</p>
-
- <div class="ag-band">4. DECLARATION</div>
- <p>I, <b>${safe(c.name||"the borrower")}</b>, confirm that I have read and understood this agreement and voluntarily accept the loan details and repayment terms stated above. I acknowledge receipt of a copy of this agreement.</p>
-
- ${l.note?`<p><b>Remarks:</b> ${safe(l.note)}</p>`:""}
-
- <div class="ag-sign">
- <div>Borrower's Signature<br><b>${safe(c.name||"Borrower")}</b><br>Date: ______________</div>
- <div>For DD FINANCE<br><b>Authorized Signature</b><br>Date: ______________</div>
- </div>
-
- <p style="text-align:center;margin-top:28px;font-size:11px;color:#64748b">This document is a record of the loan terms entered in DD FINANCE. It does not replace any licence, registration, stamp duty, or other legal requirement that may apply.</p>
-
- <div style="text-align:center;border-top:3px solid #123d70;padding-top:10px;color:#123d70;font-weight:bold">DD FINANCE | Together Towards a Better Tomorrow</div>
- </div>`
-}
-
-function openAgreement(id){
- activeAgreementLoanId=id;
- $("agreementPreview").innerHTML=agreementDocumentHTML(id);
- $("agreementDetailCard").classList.remove("hidden");
- $("agreementList").parentElement.classList.add("hidden");
- window.scrollTo(0,0);
-}
-
-function backToAgreementList(){
- activeAgreementLoanId=null;
- $("agreementDetailCard").classList.add("hidden");
- $("agreementList").parentElement.classList.remove("hidden");
-}
-
-function printAgreement(id){
- const html=agreementDocumentHTML(id);
- if(!html)return;
-
- const w=window.open("","_blank");
- if(!w){
-  alert("Please allow pop-ups to print the agreement.");
-  return
- }
-
- w.document.write(`<!doctype html><html><head>
- <title>DD FINANCE Loan Agreement</title>
- <meta name="viewport" content="width=device-width,initial-scale=1">
- <style>
- body{font-family:Arial,sans-serif;color:#172033;padding:15px}
- .agreement-paper{max-width:850px;margin:auto;padding:22px;background:#fff}
- .agreement-logo{width:100%;max-height:145px;object-fit:contain}
- .agreement-paper h2,.agreement-paper h3{text-align:center;color:#123d70}
- .ag-band{background:#123d70;color:#fff;padding:8px;margin:15px 0 8px;font-weight:bold}
- .ag-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- .agreement-paper table{width:100%;border-collapse:collapse}
- .agreement-paper td,.agreement-paper th{border:1px solid #9eafc4;padding:8px;text-align:left}
- .ag-sign{display:flex;justify-content:space-between;gap:25px;margin-top:65px}
- .ag-sign>div{width:48%;border-top:1px solid #333;text-align:center;padding-top:8px}
- @media print{body{padding:0}.agreement-paper{border:0}}
- </style></head><body>${html}
- <script>window.onload=()=>window.print()<\/script>
- </body></html>`);
-
- w.document.close();
-}
-
-async function downloadAgreementPDF(id){
- const el=$("agreementPaper");
-
- if(!el||id!==activeAgreementLoanId){
-  openAgreement(id);
- }
-
- const paper=$("agreementPaper");
- if(!paper)return;
-
- if(typeof html2pdf==="undefined"){
-  alert("PDF library could not load. Please use Print and choose Save as PDF.");
-  return
- }
-
- const l=loans.find(x=>x.id===id)||{};
- const name=(customers.find(x=>x.id===l.customerId)||{}).name||"Customer";
-
- try{
-  await html2pdf().set({
-   margin:8,
-   filename:`DD_FINANCE_Agreement_${String(name).replace(/[^a-z0-9]+/gi,"_")}_${l.loanCode||"Loan"}.pdf`,
-   image:{type:"jpeg",quality:0.98},
-   html2canvas:{scale:2,useCORS:true},
-   jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
-  }).from(paper).save();
-
- }catch(e){
-  alert("PDF download failed. Please use Print and choose Save as PDF. "+e.message)
- }
-}
-
-function renderPayments(){
- const q=($("paymentSearch").value||"").toLowerCase();
-
- $("paymentTable").innerHTML=payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""))
- .filter(p=>{
-  const l=loans.find(x=>x.id===p.loanId)||{};
-  return (p.receiptNo||"").toLowerCase().includes(q)||
-  customerName(l.customerId).toLowerCase().includes(q)||
-  (l.loanCode||"").toLowerCase().includes(q)
- })
- .map(p=>{
-  const l=loans.find(x=>x.id===p.loanId)||{};
-
-  return `<tr>
-   <td>${safe(p.receiptNo||"")}</td>
-   <td>${safe(p.date||"")}</td>
-   <td>${safe(customerName(l.customerId))}</td>
-   <td>${money(p.principal)}</td>
-   <td>${money(p.interest)}</td>
-   <td>${money(Number(p.principal||0)+Number(p.interest||0))}</td>
-   <td class="actions">
-    <button class="small" onclick="printReceipt('${p.id}')">Receipt</button>
-    <button class="small" onclick="editPayment('${p.id}')">Edit</button>
-    <button class="small danger" onclick="deletePayment('${p.id}')">Delete</button>
-   </td>
-  </tr>`
- }).join("");
-}
+function renderPayments(){const q=($("paymentSearch").value||"").toLowerCase();$("paymentTable").innerHTML=payments.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).filter(p=>{const l=loans.find(x=>x.id===p.loanId)||{};return (p.receiptNo||"").toLowerCase().includes(q)||customerName(l.customerId).toLowerCase().includes(q)||(l.loanCode||"").toLowerCase().includes(q)}).map(p=>{const l=loans.find(x=>x.id===p.loanId)||{};return `<tr><td>${safe(p.receiptNo||"")}</td><td>${safe(p.date||"")}</td><td>${safe(customerName(l.customerId))}</td><td>${money(p.principal)}</td><td>${money(p.interest)}</td><td>${money(Number(p.principal||0)+Number(p.interest||0))}</td><td class="actions"><button class="small" onclick="printReceipt('${p.id}')">Receipt</button>${isAdmin()?`<button class="small" onclick="editPayment('${p.id}')">Edit</button><button class="small danger" onclick="deletePayment('${p.id}')">Delete</button>`:`<span class="muted">View Only</span>`}</td></tr>`}).join("")}
 </script>
-
 </body>
- </html>
+</html>
