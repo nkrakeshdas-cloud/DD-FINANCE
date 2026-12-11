@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +19,27 @@ button.small{width:auto;padding:7px 9px;margin:2px;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.stat{background:#eaf2ff;padding:15px;border-radius:10px}
 .welcome-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .welcome-info{display:flex;flex-direction:column;gap:4px}.welcome-role{font-size:14px;font-weight:700;color:#64748b}.welcome-name{font-size:20px;font-weight:800;color:#102b50}.welcome-phone{font-size:13px;color:#64748b}
+
+/* Three-dot menu */
+.welcome-actions{position:relative;flex:0 0 auto}
+.menu-trigger{
+ width:40px;height:40px;padding:0;margin:0;
+ background:#102b50;color:#fff;font-size:28px;
+ line-height:1;border-radius:8px;
+ display:flex;align-items:center;justify-content:center;
+}
+.menu-dropdown{
+ position:absolute;right:0;top:calc(100% + 6px);
+ z-index:1000;min-width:150px;background:#fff;
+ border:1px solid #dbe4ef;border-radius:9px;
+ box-shadow:0 5px 18px #0002;padding:6px;
+}
+.menu-dropdown button{
+ display:block;width:100%;margin:0 0 5px;
+ padding:11px;text-align:left;border-radius:6px;
+}
+.menu-dropdown button:last-child{margin-bottom:0}
+
 .donut-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
 .donut-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 5px;text-align:center;min-width:0;box-shadow:0 2px 7px #0000000a}
 .donut-label{font-size:14px;font-weight:800;letter-spacing:.5px;margin-bottom:4px;color:#173d69}
@@ -34,7 +56,6 @@ h3{color:#173d69}.msg{padding:10px;background:#e0f2fe;border-radius:7px;margin:8
 .actions{min-width:145px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px}
 label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-width:720px;margin:auto;border:1px solid #cbd5e1;padding:22px;background:#fff}
 .receipt h2,.receipt h3{text-align:center}.receipt table{font-size:14px}.receipt .sign{display:flex;justify-content:space-between;margin-top:55px}
-.agreement-link{padding:0 0 12px}.agreement-link button{width:100%;background:#0d3765;letter-spacing:.5px}
 .agreement-paper{max-width:850px;margin:10px auto;background:#fff;border:1px solid #d7e0eb;padding:22px;color:#172033;box-shadow:0 3px 12px #00000012}
 .agreement-logo{display:block;width:100%;max-height:145px;object-fit:contain;margin:0 auto 12px}
 .agreement-paper h2,.agreement-paper h3{text-align:center;color:#123d70}.agreement-paper h2{margin:8px 0 3px;font-size:24px}.agreement-paper h3{margin:4px 0 16px;font-size:17px}
@@ -57,8 +78,25 @@ label{font-size:13px;color:#475569;display:block;margin-top:5px}.receipt{max-wid
 <p id="authMsg" class="muted"></p>
 </div>
 <div id="appSection" class="hidden">
-<div class="card welcome-card"><div class="welcome-info"><span class="welcome-role" id="welcomeRole">Welcome Admin</span><span class="welcome-name" id="welcomeName">Rakesh Das</span><span class="welcome-phone" id="welcomePhone"></span></div><button class="danger" onclick="logout()">LOGOUT</button></div>
-<div class="agreement-link"><button onclick="showPage('agreements')">AGREEMENT</button></div>
+
+<!-- Welcome card with three-dot menu -->
+<div class="card welcome-card">
+ <div class="welcome-info">
+  <span class="welcome-role" id="welcomeRole">Welcome Admin</span>
+  <span class="welcome-name" id="welcomeName">Rakesh Das</span>
+  <span class="welcome-phone" id="welcomePhone"></span>
+ </div>
+ <div class="welcome-actions">
+  <button type="button" class="menu-trigger"
+   aria-label="Menu" aria-expanded="false"
+   onclick="toggleTopMenu(event)">⋮</button>
+  <div id="topMenuDropdown" class="menu-dropdown hidden">
+   <button type="button" class="danger" onclick="menuLogout()">LOGOUT</button>
+   <button type="button" onclick="menuAgreement()">AGREEMENT</button>
+  </div>
+ </div>
+</div>
+
 <nav>
 <button onclick="showPage('dashboard')">Dashboard</button><button onclick="showPage('customers')">Customers</button>
 <button onclick="showPage('newLoan')">New Loan</button><button onclick="showPage('payment')">Payment</button>
@@ -180,7 +218,6 @@ function showPage(id,addHistory=true){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  target.classList.remove("hidden");refreshApp();window.scrollTo(0,0);
 }
-// Android phone Back button: return to the previous section in the app.
 window.addEventListener("popstate",function(event){
  if(event.state && event.state.ddPage){showPage(event.state.ddPage,false);}
  else if(currentUser){showPage("dashboard",false);}
@@ -249,6 +286,43 @@ async function login(){
  catch(e){msg("authMsg",e.message)}
 }
 async function logout(){history.replaceState(null,"",location.pathname);await auth.signOut()}
+
+/* Three-dot menu functions */
+function toggleTopMenu(event){
+ event.stopPropagation();
+ const menu=$("topMenuDropdown");
+ const trigger=document.querySelector(".menu-trigger");
+ const isHidden=menu.classList.contains("hidden");
+
+ if(isHidden){
+  menu.classList.remove("hidden");
+  trigger.setAttribute("aria-expanded","true");
+ }else{
+  menu.classList.add("hidden");
+  trigger.setAttribute("aria-expanded","false");
+ }
+}
+function closeTopMenu(){
+ const menu=$("topMenuDropdown");
+ const trigger=document.querySelector(".menu-trigger");
+ if(menu) menu.classList.add("hidden");
+ if(trigger) trigger.setAttribute("aria-expanded","false");
+}
+function menuLogout(){
+ closeTopMenu();
+ logout();
+}
+function menuAgreement(){
+ closeTopMenu();
+ showPage("agreements");
+}
+document.addEventListener("click",function(event){
+ const actions=document.querySelector(".welcome-actions");
+ if(actions && !actions.contains(event.target)){
+  closeTopMenu();
+ }
+});
+
 async function loadData(){try{const names=["customers","loans","payments","interestCharges"];const r=await Promise.all(names.map(n=>userCollection(n).get()));customers=r[0].docs.map(d=>({id:d.id,...d.data()}));loans=r[1].docs.map(d=>({id:d.id,...d.data()}));payments=r[2].docs.map(d=>({id:d.id,...d.data()}));charges=r[3].docs.map(d=>({id:d.id,...d.data()}));refreshApp()}catch(e){alert("Data loading error: "+e.message)}}
 
 function renderDashboard(){
@@ -283,7 +357,7 @@ function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;cons
 function cancelCustomerEdit(){editingCustomerId=null;$("cName").value=$("cMobile").value=$("cAddress").value=$("cAccountHolder").value=$("cBranch").value=$("cIfsc").value=$("cAccountNumber").value="";$("cBank").value="";$("accountHolderError").style.display="none";$("customerFormTitle").innerText="Add New Customer";$("customerSaveBtn").innerText="SAVE CUSTOMER";$("customerCancelBtn").classList.add("hidden")}
 async function deleteCustomer(id){if(loans.some(l=>l.customerId===id)){alert("This customer has loan records. Delete or settle the loans first.");return}if(!confirm("Delete this customer permanently?"))return;try{await userCollection("customers").doc(id).delete();customers=customers.filter(c=>c.id!==id);refreshApp()}catch(e){alert(e.message)}}
 
-async function saveLoan(){const id=$("editLoanId").value,customerId=$("loanCustomer").value,amount=Number($("loanAmount").value),rate=Number($("loanRate").value),period=$("loanPeriod").value,date=$("loanDate").value,dueDate=$("loanDueDate").value,expectedAmount=Number($("loanExpected").value||0),note=$("loanNote").value.trim();if(!customerId||amount<=0||!date||rate<0){alert("Enter valid loan details.");return}try{const data={customerId,amount,rate,period,date,dueDate,expectedAmount,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(id){const old=loans.find(l=>l.id===id);if(amount<loanPaid(id)){alert("Loan amount cannot be less than principal already received.");return}await userCollection("loans").doc(id).update(data);Object.assign(old,data)}else{data.loanCode="LN"+Date.now().toString().slice(-8);data.createdAt=firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("loans").add(data);loans.push({id:r.id,...data})}cancelLoanEdit();refreshApp();alert("Loan saved successfully.")}catch(e){alert(e.message)}}
+async function saveLoan(){const id=$("editLoanId").value,customerId=$("loanCustomer").value,amount=Number($("loanAmount").value),rate=Number($("loanRate").value),period=$("loanPeriod").value,date=$("loanDate").value,dueDate=$("loanDueDate").value,expectedAmount=Number($("loanExpected").value||0),note=$("loanNote").value.trim();if(!customerId||amount<=0||!date||rate<0){alert("Enter valid loan details.");return}try{const data={customerId,amount,rate,period,date,dueDate,expectedAmount,note,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(id){const old=loans.find(l=>l.id===id);if(amount<loanPaid(id)){alert("Loan amount cannot be less than principal already received.");return}await userCollection("loans").doc(id).update(data);Object.assign(old,data)}else{data.loanCode="LN"+Date.now().toString().slice(-8);data.createdAt= firebase.firestore.FieldValue.serverTimestamp();const r=await userCollection("loans").add(data);loans.push({id:r.id,...data})}cancelLoanEdit();refreshApp();alert("Loan saved successfully.")}catch(e){alert(e.message)}}
 function editLoan(id){const l=loans.find(x=>x.id===id);if(!l)return;$("editLoanId").value=id;$("loanCustomer").value=l.customerId;$("loanAmount").value=l.amount;$("loanRate").value=l.rate;$("loanPeriod").value=l.period;$("loanDate").value=l.date;$("loanDueDate").value=l.dueDate||"";$("loanExpected").value=l.expectedAmount||"";$("loanNote").value=l.note||"";$("loanFormTitle").innerText="Edit Loan";$("loanCancelBtn").classList.remove("hidden");showPage("newLoan");window.scrollTo(0,0)}
 function cancelLoanEdit(){$("editLoanId").value="";$("loanAmount").value=$("loanRate").value=$("loanDueDate").value=$("loanExpected").value=$("loanNote").value="";$("loanDate").value=today();$("loanFormTitle").innerText="Give New Loan";$("loanCancelBtn").classList.add("hidden")}
 async function deleteLoan(id){if(payments.some(p=>p.loanId===id)||charges.some(c=>c.loanId===id)){alert("This loan has payment or interest records. Delete those records first.");return}if(!confirm("Delete this loan permanently?"))return;try{await userCollection("loans").doc(id).delete();loans=loans.filter(l=>l.id!==id);refreshApp()}catch(e){alert(e.message)}}
@@ -334,4 +408,3 @@ function renderPayments(){const q=($("paymentSearch").value||"").toLowerCase();$
 </script>
 </body>
 </html>
-
